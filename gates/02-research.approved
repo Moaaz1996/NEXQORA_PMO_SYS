@@ -5,5 +5,5 @@ revision: 1                  # bump on every merged change request (CR) touching
 deliverables:
   - docs/02-research/market-research.md
 prepared_by: market-analyst
-pull_request: PENDING
+pull_request: https://github.com/Moaaz1996/NEXQORA_PMO_SYS/pull/4
 conditions: none
