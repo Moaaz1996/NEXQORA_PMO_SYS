@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.2 |
+| Version | 1.0 |
 | Date | 2027-01-01 |
 | Owner | Moaaz |
 | Status | In review |
@@ -65,15 +65,15 @@ Key capabilities:
 - **Set by the Platform Admin:** the trial and its features, the plans and the yearly discount are settings in the platform, not fixed in the code.
 
 ## 7. Goals & success metrics
-All targets below are **proposed** and need the owner's confirmation.
+The owner agreed these targets on 2027-01-01. They can be changed later.
 
 | Goal | KPI | Target | By when |
 |---|---|---|---|
-| Release the full system | Share of v1 scope that has passed acceptance testing | 100% (proposed) | At launch |
-| Win first paying customers | Paying workspaces | 5 (proposed) | 6 months after launch |
-| Customers start using it | Share of new workspaces with at least 3 active projects within 30 days of creation | 70% (proposed) | 6 months after launch |
-| Regular use | Share of invited users active each week | 60% (proposed) | 6 months after launch |
-| Keep customers | Share of paying workspaces still subscribed | 90% (proposed) | 6 months after launch |
+| Release the full system | Share of v1 scope that has passed acceptance testing | 100% | At launch |
+| Win first paying customers | Paying workspaces | 5 | 6 months after launch |
+| Customers start using it | Share of new workspaces with at least 3 active projects within 30 days of creation | 70% | 6 months after launch |
+| Regular use | Share of invited users active each week | 60% | 6 months after launch |
+| Keep customers | Share of paying workspaces still subscribed | 90% | 6 months after launch |
 
 ## 8. Scope for v1
 The full system is built first and released once. There is no smaller first release.
@@ -102,9 +102,9 @@ The full system is built first and released once. There is no smaller first rele
 | Languages | Arabic (RTL) and English. |
 | Hosting | Production hosting location is decided in phase 04. |
 | Technology (preferred, to be confirmed in phase 04) | React frontend, Node.js backend, Supabase, Docker, CI/CD on GitHub. |
-| Saved passwords | Hidden by default, with an eye icon to show them. Proposed: only users with permission see the eye icon, passwords are encrypted, each view is logged, and AI never sees them. |
-| Sign-in (proposed) | Microsoft or Google sign-in for everyone who has it. For others, email and password plus an authenticator app. |
-| Building (proposed) | Build in stages on a private test site before the single release. |
+| Saved passwords | Hidden by default, with an eye icon to show them. Only users with permission see the eye icon, passwords are encrypted, each view is logged, and AI never sees them. |
+| Sign-in | Microsoft or Google sign-in for everyone who has it. For others, email and password plus an authenticator app. |
+| Building | Build in stages. Code is kept in GitHub, and each finished part goes to a private hosted test site for the owner to try. The live site is released once, when everything is finished. |
 
 ## 10. Assumptions & riskiest assumption
 | # | Assumption | How we'll validate |
@@ -123,10 +123,10 @@ The full system is built first and released once. There is no smaller first rele
 | Q1 | What is the budget? | Moaaz | Not decided; must be scalable and cost-effective |
 | Q2 | What is the target launch date? | Moaaz | Not decided |
 | Q3 | Who is on the team? | Moaaz | Not decided |
-| Q4 | Do you confirm or want to change the proposed KPIs and targets in section 7? | Moaaz | Open |
+| Q4 | Do you confirm or want to change the proposed KPIs and targets in section 7? | Moaaz | Answered: agreed |
 | Q5 | Is there a free trial and a yearly discount? | Moaaz | Answered: 7 days with selected features; trial and discount are Platform Admin settings |
-| Q6 | How are saved passwords shown? | Moaaz | Answered: hidden, with an eye icon. Proposed rules in section 9 to confirm |
-| Q7 | Do you agree to the proposed sign-in methods (section 9)? | Moaaz | Open |
-| Q8 | Do you agree to build in stages on a private test site before the single release? | Moaaz | Open |
+| Q6 | How are saved passwords shown? | Moaaz | Answered: hidden, with an eye icon; rules in section 9 agreed |
+| Q7 | Do you agree to the proposed sign-in methods (section 9)? | Moaaz | Answered: agreed |
+| Q8 | Do you agree to build in stages on a private test site before the single release? | Moaaz | Answered: agreed |
 | Q9 | Are native iOS and Android apps out of scope for v1? | Moaaz | Answered: yes, mobile apps later |
 | Q10 | How will customers outside Saudi Arabia pay (currency, payment methods)? | Moaaz | Decide in phase 02 |
