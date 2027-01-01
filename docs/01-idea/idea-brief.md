@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.1 |
+| Version | 0.2 |
 | Date | 2027-01-01 |
 | Owner | Moaaz |
 | Status | In review |
@@ -60,7 +60,9 @@ Key capabilities:
 - **Prices and limits:** decided in phase 02.
 - **Payment:** Moyasar (mada, Apple Pay, cards), in SAR, with VAT.
 - **AI costs:** NEXQORA does not pay for AI usage. Each workspace adds its own AI provider API key and pays the provider directly.
-- **Proposed, not yet agreed:** 14-day free trial; discount for yearly payment.
+- **Billing period:** monthly or yearly.
+- **Free trial:** 7 days, with selected features only.
+- **Set by the Platform Admin:** the trial and its features, the plans and the yearly discount are settings in the platform, not fixed in the code.
 
 ## 7. Goals & success metrics
 All targets below are **proposed** and need the owner's confirmation.
@@ -87,20 +89,22 @@ The full system is built first and released once. There is no smaller first rele
 - Public self-registration.
 - NEXQORA paying for AI usage.
 - Using saved credentials to log in to other systems.
-- Native iOS and Android apps (proposed).
+- Native iOS and Android apps. They come later; the website must work well on phones.
 
 ## 9. Constraints
 | Type | Constraint |
 |---|---|
-| Budget | Unknown (see open questions). NEXQORA does not pay for customers' AI usage. |
-| Deadline | Unknown (see open questions). |
-| Team | Unknown (see open questions). |
+| Budget | Not decided. The system must be scalable and cost-effective: start with low running costs and grow with the number of customers. NEXQORA does not pay for customers' AI usage. |
+| Deadline | Not decided. |
+| Team | Not decided. |
 | Compliance / legal | Saudi Personal Data Protection Law (PDPL), VAT, ZATCA (Saudi Zakat, Tax and Customs Authority) e-invoicing. |
-| Platforms | Responsive web, including Platform Admin and Workspace Admin areas. Native iOS/Android out of scope (proposed). |
+| Platforms | Responsive web, including Platform Admin and Workspace Admin areas. Native iOS/Android apps come later. |
 | Languages | Arabic (RTL) and English. |
 | Hosting | Production hosting location is decided in phase 04. |
 | Technology (preferred, to be confirmed in phase 04) | React frontend, Node.js backend, Supabase, Docker, CI/CD on GitHub. |
-| Other (proposed) | Saved passwords are encrypted, hidden, shown only with permission, logged when viewed, and never visible to AI. A second sign-in method for customers without Microsoft 365. Building in stages on a private test site before the single release. |
+| Saved passwords | Hidden by default, with an eye icon to show them. Proposed: only users with permission see the eye icon, passwords are encrypted, each view is logged, and AI never sees them. |
+| Sign-in (proposed) | Microsoft or Google sign-in for everyone who has it. For others, email and password plus an authenticator app. |
+| Building (proposed) | Build in stages on a private test site before the single release. |
 
 ## 10. Assumptions & riskiest assumption
 | # | Assumption | How we'll validate |
@@ -116,13 +120,13 @@ The full system is built first and released once. There is no smaller first rele
 ## 11. Open questions
 | # | Question | Owner | Status |
 |---|---|---|---|
-| Q1 | What is the budget? | Moaaz | Open |
-| Q2 | What is the target launch date? | Moaaz | Open |
-| Q3 | Who is on the team? | Moaaz | Open |
+| Q1 | What is the budget? | Moaaz | Not decided; must be scalable and cost-effective |
+| Q2 | What is the target launch date? | Moaaz | Not decided |
+| Q3 | Who is on the team? | Moaaz | Not decided |
 | Q4 | Do you confirm or want to change the proposed KPIs and targets in section 7? | Moaaz | Open |
-| Q5 | Do you agree to a 14-day free trial and a yearly discount? If there is a trial, is the workspace still created by hand? | Moaaz | Open |
-| Q6 | Do you agree to the proposed rules for saved passwords (section 9)? | Moaaz | Open |
-| Q7 | Which second sign-in method should customers without Microsoft 365 use? | Moaaz | Open |
+| Q5 | Is there a free trial and a yearly discount? | Moaaz | Answered: 7 days with selected features; trial and discount are Platform Admin settings |
+| Q6 | How are saved passwords shown? | Moaaz | Answered: hidden, with an eye icon. Proposed rules in section 9 to confirm |
+| Q7 | Do you agree to the proposed sign-in methods (section 9)? | Moaaz | Open |
 | Q8 | Do you agree to build in stages on a private test site before the single release? | Moaaz | Open |
-| Q9 | Do you agree that native iOS and Android apps are out of scope for v1? | Moaaz | Open |
-| Q10 | How will customers outside Saudi Arabia pay (currency, payment methods)? | Moaaz | Open |
+| Q9 | Are native iOS and Android apps out of scope for v1? | Moaaz | Answered: yes, mobile apps later |
+| Q10 | How will customers outside Saudi Arabia pay (currency, payment methods)? | Moaaz | Decide in phase 02 |
