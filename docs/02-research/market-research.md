@@ -32,7 +32,7 @@ The owner decided that the full system is released once. So MoSCoW shows **build
 | 7 | Partner and product records, contacts, documents, meetings | Records | Must | Main difference from general tools |
 | 8 | Arabic RTL and English, mixed-text handling, Arabic reports | Localisation | Must | Users ask for it [S22][S24] |
 | 9 | Hijri and Gregorian dates, Saudi working week and holidays | Localisation | Should | An Arabic-first tool already has Hijri dates [S17] |
-| 10 | Excel import for projects and tasks | Adoption | Must | Buyers move from spreadsheets (assumption). **Not in the brief**; Jira import is |
+| 10 | Excel import for projects and tasks | Adoption | Must | Buyers move from spreadsheets (assumption). **Owner agreed import and export on 2027-01-01.** Import is not in the brief |
 | 11 | Sample demo data in a new or trial workspace | Adoption | Should | A 7-day trial is short. Not in the brief |
 | 12 | AI chat, drafts, minutes, summaries (own key) | AI | Must | In the brief |
 | 13 | AI key setup wizard with step guide, test button and spend tips | AI | Must | Lowers own-key friction [S36][S37] |
@@ -43,6 +43,22 @@ The owner decided that the full system is released once. So MoSCoW shows **build
 | 18 | Billing screen that shows when a bigger plan is cheaper | Billing | Should | Avoids surprise add-on costs (section 7) |
 | 19 | Native mobile apps | Platform | Won't | Out of scope in the brief |
 | 20 | Full accounting or ERP, public self-registration, paid AI usage | Scope | Won't | Out of scope in the brief |
+
+### 2.1 Features worth taking from competitors
+
+None of these is in the Idea Brief. They are proposals until the owner accepts them.
+
+| Feature | Seen in | Suggestion | Why |
+|---|---|---|---|
+| Baseline: compare the original plan with today's dates | Celoxis, all plans [S9] | Add | Shows how late a project is, and why |
+| Automatic project health (red, amber, green) | Celoxis Essentials and above [S9] | Add | Less manual reporting; gives AI alerts clear data |
+| Issue log next to the risk list | Celoxis Essentials and above [S9] | Add | Standard PMO record |
+| Custom fields | Celoxis, limited by plan [S9] | Add | Each PMO tracks different data |
+| Simple automations ("when a task is late, notify the owner") | monday Standard and above [S1]; Asana Starter and above [S2] | Add | Saves follow-up work |
+| View-only portal for partners | Celoxis Business, client portal [S9] | Add | Fits our partner and product records |
+| Goals linked to projects | Asana Advanced [S2] | Later | Useful for large PMOs, not needed first |
+| Capacity planning for future months | Celoxis, all plans [S9] | Later | Workload view comes first |
+| Timesheets, billing | Celoxis [S9] | No | Close to accounting, which is out of scope |
 
 ## 3. Market definition & size
 
@@ -154,7 +170,7 @@ All prices were checked on **2027-01-01**. Taxes are normally extra. "$" pages o
 | Partner and product records | Yes | – | – | – |
 | Price per organisation | Yes | No | No | No |
 | AI with own key | Yes | Vendor credits | – | – |
-| Saudi hosting | Not decided | No | – | Zoho data centres; product not confirmed [S28] |
+| Data stored in Saudi Arabia | Planned | No | – | Zoho data centres; product not confirmed [S28] |
 | SAR price with ZATCA invoice | Planned | – | – | – |
 
 ### 4.5 What users say (recent)
@@ -373,7 +389,7 @@ Start the 7 days when the first Workspace Admin signs in, not when the workspace
 | # | Risk | Type | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|---|
 | R1 | Full build does not match what buyers want (A1) | Market | Medium–High | High | 8–10 interviews now; design tests; 3 pilot customers on the test site |
-| R2 | Buyers need in-Kingdom hosting. Government data must stay in Saudi Arabia, and hosting financial institutions' data abroad needs central bank approval [S54]. Supabase, the preferred technology, lists no Middle East region [S57] | Legal / technical | High for government and banks | High | Decide in phase 04: self-hosted Supabase in a Saudi cloud region, or another stack. Decide target segment |
+| R2 | Buyers need in-Kingdom hosting. Government data must stay in Saudi Arabia, and hosting financial institutions' data abroad needs central bank approval [S54]. Supabase, the preferred technology, lists no Middle East region [S57] | Legal / technical | High for government and banks | High | Owner decided on storage in Saudi Arabia (section 9.4). Phase 04 chooses the cloud and database |
 | R3 | PDPL transfer rules: transfers need a permitted purpose and safeguards; no adequacy list is published [S53] | Legal | Medium | High | Legal advice; data processing agreement; Saudi standard clauses |
 | R4 | AI calls send company data to a foreign AI provider | Legal / security | Medium | High | AI off by default; clear consent; allow more than one provider; adviser on PDPL |
 | R5 | Own AI key is too hard, so AI is unused (A3) | Market | Medium | Medium | Setup wizard; provider guide; revisit if pilots fail |
@@ -401,9 +417,9 @@ Start the 7 days when the first Workspace Admin signs in, not when the workspace
 1. **Section 5:** Arabic and English from day one is a strength, but not a unique one.
 2. **Section 6:** payment is Moyasar only. We propose also bank transfer, and later possibly Paddle. This changes the brief.
 3. **Section 9:** "Hosting decided in phase 04" is still fine, but hosting now affects who we can sell to. The preferred technology (Supabase) has no Middle East managed region [S57].
-4. **New items not in the brief:** Excel import, sample data, bank-transfer marking, trial extension.
+4. **New items not in the brief:** data stored in Saudi Arabia (owner decision), Excel import (owner agreed), competitor features in section 2.1, sample data, bank-transfer marking, trial extension.
 
-If the owner accepts items 2 or 4, raise **CR-001** for the Idea Brief before phase 03 uses them. No change request is needed for item 1 if the owner accepts this report.
+Raise **CR-001** for the accepted parts of items 2 to 4 of this list (change to the Idea Brief) before phase 03 uses them. No change request is needed for item 1 if the owner accepts this report.
 
 ### 9.3 Interview questions (owner can use; aim for 8–10 PMO or project leaders)
 
@@ -421,21 +437,37 @@ If the owner accepts items 2 or 4, raise **CR-001** for the Idea Brief before ph
 
 **Go signal (proposed):** at least 5 of 10 describe the problem without prompting, and at least 3 agree to pilot.
 
+### 9.4 Data stored in Saudi Arabia (owner decision, 2027-01-01)
+
+The owner decided that customer data is stored in Saudi Arabia. Phase 04 must choose how.
+
+| Point | Finding |
+|---|---|
+| Managed Supabase | Not possible in the Kingdom: no Middle East region [S57]. Self-hosting it on a Saudi cloud, or another database, must be compared in phase 04 |
+| Saudi cloud regions reported live | Google Cloud (Dammam), Oracle (Riyadh, Jeddah), Alibaba and Tencent (Riyadh) [S74][S75] |
+| Reported as announced, opening not confirmed | Microsoft Azure and AWS [S74][S75] |
+| AI | Storing data in the Kingdom does not keep AI requests there. When a customer uses a foreign AI provider, the text sent to it leaves the Kingdom |
+| AI models inside the Kingdom | One article reports Oracle Riyadh offers Cohere and Llama models, and that Gemini models are not listed for Dammam [S74]. Check with the providers in phase 04 |
+
+S74 and S75 are third-party articles, so confirm them with each provider. Location alone does not qualify us to sell to government; other rules apply and need an adviser.
+
+Proposed AI rule: AI is off until the Workspace Admin turns it on, and the screen says where the data goes.
+
 ## 10. Unique value proposition
 
 **For PMOs in Saudi Arabia and the region that run projects with partners and products, NEXQORA is one Arabic and English workspace that shows every project, its owner and what is late, priced per organisation in riyals, with AI that runs on the customer's own key.**
 
-Each part must be proven in pilots. "Hosted in Saudi Arabia" could be added only if phase 04 delivers it.
+Each part must be proven in pilots. "Data stored in Saudi Arabia" can be added once phase 04 confirms how.
 
 ## 11. Recommendation
 
 **Go / Pivot / No-go: GO, with conditions.**
 
-Why: a clear PMO problem (global survey evidence), a Saudi market that is small but reachable (estimate), and a gap in large tools for Arabic and partner records. Why not a strong Go: no interviews, crowded market, and hosting not decided.
+Why: a clear PMO problem (global survey evidence), a Saudi market that is small but reachable (estimate), and a gap in large tools for Arabic and partner records. Why not a strong Go: no interviews, crowded market, and the hosting solution is not chosen yet.
 
 Conditions:
 1. Do 8–10 interviews during phase 03, before design starts in phase 04.
-2. Decide the hosting target in phase 04 with R2 in mind.
+2. Choose the Saudi hosting solution in phase 04 (section 9.4).
 3. Get Moyasar's written answers (section 7.7).
 4. Find 3 pilot customers for the private test site.
 
@@ -512,6 +544,10 @@ Market, statistics, law and tax
 - S57 Supabase regions: https://supabase.com/docs/guides/platform/regions.md
 - S60 SAMA, peg 3.75: https://sama.gov.sa/en-US/MediaCenter/News/Pages/news-557.aspx
 
+Hosting
+- S74 Aadhib, AI models by Saudi cloud region (third party, 9 December 2026): https://aadhib.ai/blog/saudi-cloud-regions-for-ai
+- S75 Alskyline, Saudi cloud regions (third party, updated 31 December 2026): https://alskyline.com/kb/cloud-regions-saudi-arabia-2026-guide
+
 Payments
 - S61 Moyasar home: https://moyasar.com/en/
 - S62 Moyasar FAQ: https://www.moyasar.com/en/resources/faqs
@@ -537,10 +573,11 @@ Could not be read: Monsha'at Q2 2025 report (site rules unreadable); one Paddle 
 | 2 | Do you accept yearly = 2 months free? | Yes |
 | 3 | Add bank transfer for yearly and Enterprise? | Yes (needs CR-001) |
 | 4 | Prepare Paddle as a fallback for foreign customers? | Not at launch; keep the design open |
-| 5 | Will you target government and banks in year 1? | No, private companies first, unless phase 04 gives Saudi hosting |
+| 5 | Will you target government and banks in year 1? | Private companies first. Government later, after the extra rules are checked. Data will be stored in Saudi Arabia (owner, 2027-01-01) |
 | 6 | Do viewers count as users? | Yes at launch (simple). Review if buyers object |
 | 7 | Only active projects count toward the limit? | Yes |
 | 8 | May the Platform Admin extend a trial? | Yes, as a setting (default stays 7 days) |
-| 9 | Add Excel import and sample data to scope? | Yes (needs CR-001) |
+| 9 | Add Excel import and export, and sample data? | Import and export: **agreed 2027-01-01**. Sample data: suggest yes (CR-001) |
 | 10 | Can you do 8–10 interviews and name 3 possible pilots? | Yes, during phase 03 |
 | 11 | Will you get tax and legal advice (VAT abroad, PDPL, AI data)? | Yes, before phase 04 ends |
+| 12 | Which features from section 2.1 do you want? | The six marked Add (CR-001) |
