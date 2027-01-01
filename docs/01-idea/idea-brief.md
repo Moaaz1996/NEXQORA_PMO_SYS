@@ -34,15 +34,19 @@ NEXQORA is an enterprise, multi-tenant web platform for PMOs (project management
 | Role | What they do |
 |---|---|
 | Platform Admin | Manages the platform, plans, templates and all workspaces. Can create workspaces and invite the first user of a customer |
-| PMO | Creates workspaces and assigns a Workspace Admin to each. Sees reports and progress of all linked workspaces and chooses what to track. View and reports only: a PMO cannot change data inside a workspace |
-| Workspace Admin (for example the CEO) | Runs one workspace, invites members, and can add sub admins with specific permissions |
+| PMO | Creates workspaces and adds only the Workspace Admin of each. Sets a user limit for each workspace and can raise or lower it later. Sees reports and progress of all linked workspaces and chooses what to track. View and reports only: a PMO cannot change data inside a workspace |
+| Workspace Admin (for example the CEO) | Runs one workspace, invites its employees, and can add sub admins with specific permissions |
 | Member | Sees and does only what their own permissions allow |
 
 - **Workspace:** one organisation that uses the platform internally to track its own products, work and team. There are no projects inside a workspace. Each workspace has a unique ID.
 - **Permissions:** set per user (View/Manage per module). There are no roles per project.
 - **Partners** are records inside a workspace. Partners cannot log in. A partner can have several products, and each partner-product pair has its own owners, contacts, services, phases, roadmap, credentials, documents and meetings.
+- **Products:** the workspace keeps one product list (name, code, description, documents). A partner's products are chosen from this list. Phases and delivery exist only for a product under a partner. Work that has no partner is tracked in the workspace's Project Delivery section.
+- **Product documents:** a product's documents page has a General section for files added there, and one section per partner. A file added under a partner's product appears automatically in that partner's section, with the same updates and versions. It is one file shown in two places, not a copy.
+- **Workspace sections:** Dashboard, Users, Products, Services, Our Brand, Our Credentials, Partners, Project Delivery (roadmap, milestones, Gantt, Kanban, requirements and backlog), Operations and Reporting, Connections, and customer support with the AI chatbot.
+- **Our Credentials** holds the system URL, base URL and IP address per environment (staging, UAT, production). Usernames and passwords are kept in the credentials of services and of partner products.
 - **Linking to a PMO:** a workspace created by a PMO is linked to it automatically. A PMO can also invite an existing workspace by its unique ID. The Workspace Admin sees what the PMO will track and must accept. Saved passwords are never shared with the PMO.
-- **Sign-in only, no sign-up:** the Platform Admin invites the first user of each customer. At first login, that user chooses **PMO** or **Product based**. Other users are invited by their PMO or Workspace Admin. A person without an account cannot log in.
+- **Sign-in only, no sign-up:** the Platform Admin invites the first user of each customer. At first login, that user chooses **PMO** or **Product based**. A PMO invites only Workspace Admins, and a Workspace Admin invites the other users. A person without an account cannot log in.
 - A user can belong to several workspaces and switch between them.
 - A public landing page has an interest form, so the Platform Admin can invite interested companies.
 

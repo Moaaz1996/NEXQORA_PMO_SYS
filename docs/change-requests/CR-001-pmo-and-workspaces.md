@@ -34,6 +34,11 @@ All changes are in `docs/01-idea/idea-brief.md`.
 | 12 | 6 | Moyasar only | Also bank transfer; Paddle later for customers abroad | Suggested |
 | 13 | 4 | Project requests with approval, programs | Removed, because there are no projects | Follows from 1 |
 | 14 | 7 | KPI: at least 3 active projects | KPI: at least 1 product and 10 tasks | Suggested |
+| 15 | 4 | Not stated | The PMO adds only Workspace Admins, and sets and changes a user limit per workspace | Decided |
+| 16 | 4 | Products and partners shared across the workspace | Partner products are chosen from the product list; phases and delivery only under a partner | Decided |
+| 17 | 4 | Not stated | Partner documents appear automatically in the product's documents page, in a section per partner | Decided |
+| 18 | 4 | Not stated | List of workspace sections, from the owner's diagram | Decided |
+| 19 | 4 | Not stated | Our Credentials holds URLs and IP addresses; usernames and passwords stay with services and partner products | Read from the owner's diagram; confirm |
 
 ## 4. Impact
 | Area | Impact |
