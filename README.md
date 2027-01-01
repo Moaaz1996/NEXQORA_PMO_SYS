@@ -31,7 +31,7 @@ that skips a phase.
 | `scripts/` | `gate-check.sh`, and `bootstrap-product.sh` from the template |
 
 The rules, agents, skills, templates and workflows are copied from the owner's template repository, `Moaaz1996/Agents`, at commit
-`8f86ea7` (2027-01-01), plus one Gate check fix (renamed gate files count as deleted). Shared improvements are made there first, then copied here.
+`9478912` (2027-01-01), plus one Gate check fix (renamed gate files count as deleted). Shared improvements are made there first, then copied here.
 
 ## Deployment settings (phase 09)
 
