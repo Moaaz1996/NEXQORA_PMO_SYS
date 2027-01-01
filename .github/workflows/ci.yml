@@ -1,0 +1,145 @@
+# Lint, type-check, test and build.
+# Stack-agnostic: detects Node (package.json), Python (pyproject.toml / requirements.txt) and
+# .NET (*.sln / *.csproj) projects at the repo root and runs whatever scripts exist.
+# Jobs for a stack that isn't present are skipped, so this is safe in the factory repo itself.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: # run the full suite on demand (Actions → CI → Run workflow)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      node: ${{ steps.d.outputs.node }}
+      python: ${{ steps.d.outputs.python }}
+      dotnet: ${{ steps.d.outputs.dotnet }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # Save Actions minutes (owner's request, 2026-12-11):
+      # - a pull request that changes only documents runs no build or test jobs;
+      # - a push to main runs no build or test jobs, because the same change was tested in its pull request
+      #   (merge main into a pull request before merging it; run this workflow by hand for a full run on main).
+      # repo-hygiene, the Security workflow (secret scan, dependency audit) and the Gate check still run every time.
+      - id: c
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          code=true
+          if [[ "$EVENT" == push ]]; then
+            code=false
+          elif [[ "$EVENT" == pull_request ]]; then
+            changed="$(git diff --name-only "$BASE...$HEAD")"
+            # openapi.yaml is checked by the contract tests, so it counts as code.
+            if [[ -n "$changed" ]] && ! grep -qE 'openapi\.ya?ml$' <<<"$changed" && ! grep -qvE '^(docs/|gates/|templates/|\.github/PULL_REQUEST_TEMPLATE/)|\.md$' <<<"$changed"; then
+              code=false
+            fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Build and test jobs run: $code"
+      - id: d
+        env:
+          CODE: ${{ steps.c.outputs.code }}
+        run: |
+          if [[ "$CODE" != true ]]; then
+            echo "node=false" >> "$GITHUB_OUTPUT"; echo "python=false" >> "$GITHUB_OUTPUT"; echo "dotnet=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ -f package.json ]] && echo "node=true" >> "$GITHUB_OUTPUT" || echo "node=false" >> "$GITHUB_OUTPUT"
+          [[ -f pyproject.toml || -f requirements.txt ]] && echo "python=true" >> "$GITHUB_OUTPUT" || echo "python=false" >> "$GITHUB_OUTPUT"
+          [[ -n "$(find . -maxdepth 3 \( -name '*.sln' -o -name '*.slnx' -o -name '*.csproj' \) -not -path './.git/*' | head -1)" ]] \
+            && echo "dotnet=true" >> "$GITHUB_OUTPUT" || echo "dotnet=false" >> "$GITHUB_OUTPUT"
+
+  repo-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Shell scripts are valid
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+      - name: No .env files committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "::error::.env files must not be committed"; exit 1
+          fi
+
+  node:
+    needs: detect
+    if: needs.detect.outputs.node == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: ${{ hashFiles('.nvmrc') != '' && '.nvmrc' || '' }}
+          node-version: ${{ hashFiles('.nvmrc') == '' && '22' || '' }}
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+      - name: Install
+        run: |
+          if [[ -f pnpm-lock.yaml ]]; then corepack enable && pnpm install --frozen-lockfile
+          elif [[ -f yarn.lock ]]; then corepack enable && yarn install --immutable
+          elif [[ -f package-lock.json ]]; then npm ci
+          else echo "::warning::No lockfile committed — commit one for reproducible builds"; npm install; fi
+      - name: Lint
+        run: npm run --if-present lint
+      - name: Type-check
+        run: npm run --if-present typecheck
+      - name: Unit & integration tests
+        run: npm run --if-present test
+        env:
+          CI: true
+      - name: Build
+        run: npm run --if-present build
+
+  python:
+    needs: detect
+    if: needs.detect.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          if [[ -f requirements.txt ]]; then pip install -r requirements.txt; fi
+          if [[ -f requirements-dev.txt ]]; then pip install -r requirements-dev.txt; fi
+          if [[ -f pyproject.toml ]]; then pip install -e ".[dev]" || pip install -e .; fi
+          pip install ruff pytest pytest-cov
+      - name: Lint
+        run: ruff check . --extend-exclude .claude # copied skills are not product code
+      - name: Tests
+        run: pytest --cov --cov-report=term-missing
+
+  dotnet:
+    needs: detect
+    if: needs.detect.outputs.dotnet == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: ${{ hashFiles('global.json') != '' && 'global.json' || '' }}
+          dotnet-version: ${{ hashFiles('global.json') == '' && '8.0.x' || '' }}
+      - run: dotnet restore
+      - name: Format check
+        run: dotnet format --verify-no-changes --no-restore
+      - name: Build
+        run: dotnet build --no-restore --configuration Release -warnaserror
+      - name: Tests
+        run: dotnet test --no-build --configuration Release --collect:"XPlat Code Coverage"
