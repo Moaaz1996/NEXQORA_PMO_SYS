@@ -266,7 +266,8 @@ Weak points: manual workspace creation adds waiting time; 7 days may end before 
 
 - Yearly price of an add-on = 10 x the monthly price.
 - "Active" means not closed or archived, so finished projects do not cost money. Confirm this rule in phase 03.
-- Viewers count as users in this proposal (see open question 6).
+- Users and projects are counted per workspace, not per project. A person in five projects counts once. Employees who update tasks count as users.
+- View-only users and partners in the partner portal are free in this proposal (open question 6). Celoxis also lists read-only and client users as free [S9], and Wrike lists free viewers [S5].
 
 **Yearly discount: 2 months free (16.7%).** Competitors: monday 18% [S1], Asana up to 18% [S2], Jira up to 17% [S6], ProjectManager 16–17% [S13], Smartsheet about 21–25% [S3], ClickUp about 25–32% from list price [S4], ProofHub 10% [S14]. It stays a Platform Admin setting.
 
@@ -352,10 +353,18 @@ Start the 7 days when the first Workspace Admin signs in, not when the workspace
 | **Moyasar** | Yes. Needs Saudi commercial registration or freelance licence and Saudi bank account [S62] | Lists Visa, Mastercard, Amex [S61]. It does not say whether foreign-issued cards are accepted, and its FAQ says it "currently focuses on providing services within Saudi Arabia only" [S62]. Multi-currency (AED, BHD, KWD, QAR, USD) is for aggregation merchants only; settlement in SAR with a margin [S63] | Yes, saved card; mada needs confirmation on the account; Google Pay not supported [S64] | **Not published**; sales quote [S61][S62] | SAR billing fits the brief |
 | Paddle (merchant of record) | Saudi Arabia is **not** on its unsupported list [S65] | Over 200 countries [S66]; Paddle collects and pays sales taxes [S67] | Yes | 5% + USD 0.50 per transaction [S67] | Confirm account approval and payout to Saudi bank |
 | Lemon Squeezy (merchant of record) | Saudi bank payouts listed [S68] | Global | Yes (not checked) | Not checked | Alternative to Paddle |
-| Stripe | **No**: Saudi Arabia is not on the availability list [S69] | – | – | – | Not an option for a Saudi company |
+| Stripe | **No**: Saudi Arabia is not on the availability list [S69]. Possible only with a company, address and bank account in a supported country, such as the UAE [S69][S76] | Yes | Yes | UAE account: 2.9% + AED 1 on domestic cards, plus 0.7% for subscriptions; the international card rate is not on the page [S77] | Foreign sales tax stays our duty |
 | Tap | Saudi pages exist | Says it accepts international cards [S70] | Apple Pay and mada renewals described [S70] | Not published | Backup gateway |
 | HyperPay, PayTabs, Checkout.com | Not verified. PayTabs has a Saudi package (test-phase prices) [S71] | Not checked | Not checked | PayTabs package: SAR 49/month, mada 1%, cards 2.25% + SAR 1 (third-party report) [S71] | Get quotes only if Moyasar fails |
 | Bank transfer against invoice | Yes | Yes (bank fees) | Manual | Bank fees | Needed for yearly and Enterprise; Platform Admin marks it paid |
+
+**Fee example, one Business month (SAR 1,299 = USD 346.40), our calculation**
+
+| Provider | Arithmetic | Fee |
+|---|---|---|
+| Stripe (UAE account) | 346.40 x 3.6% + AED 1 (USD 0.27) | USD 12.74, before any extra for international cards, currency conversion or tax work |
+| Paddle | 346.40 x 5% + 0.50 | USD 17.82, sales tax handling included |
+| Moyasar | Fee not published | Ask for a quote |
 
 **Recommendation**
 1. **Launch:** Moyasar for all card payments, prices in SAR, plus bank transfer for yearly and Enterprise. One billing system, as in the brief.
@@ -450,6 +459,8 @@ The owner decided that customer data is stored in Saudi Arabia. Phase 04 must ch
 | AI models inside the Kingdom | One article reports Oracle Riyadh offers Cohere and Llama models, and that Gemini models are not listed for Dammam [S74]. Check with the providers in phase 04 |
 
 S74 and S75 are third-party articles, so confirm them with each provider. Location alone does not qualify us to sell to government; other rules apply and need an adviser.
+
+AI scope (owner, 2027-01-01): AI is used only inside the platform and for its reports. Whether custom MCP servers stay in scope is an open question (13).
 
 Proposed AI rule: AI is off until the Workspace Admin turns it on, and the screen says where the data goes.
 
@@ -558,6 +569,8 @@ Payments
 - S67 Paddle pricing: https://www.paddle.com/pricing
 - S68 Lemon Squeezy countries: https://docs.lemonsqueezy.com/help/getting-started/supported-countries
 - S69 Stripe availability: https://stripe.com/global
+- S76 Stripe, account in another country: https://support.stripe.com/questions/requirements-to-open-a-stripe-account-in-another-country
+- S77 Stripe UAE pricing: https://stripe.com/ae/pricing
 - S70 Tap Saudi page: https://www.tap.company/en-sa
 - S71 Third-party gateway fee article: https://startupik.com/saudi-payment-gateway-fees-startups-2026/
 - S72 EU One Stop Shop: https://europa.eu/youreurope/business/finance-and-tax/vat/one-stop-shop/index_en.htm
@@ -574,10 +587,11 @@ Could not be read: Monsha'at Q2 2025 report (site rules unreadable); one Paddle 
 | 3 | Add bank transfer for yearly and Enterprise? | Yes (needs CR-001) |
 | 4 | Prepare Paddle as a fallback for foreign customers? | Not at launch; keep the design open |
 | 5 | Will you target government and banks in year 1? | Private companies first. Government later, after the extra rules are checked. Data will be stored in Saudi Arabia (owner, 2027-01-01) |
-| 6 | Do viewers count as users? | Yes at launch (simple). Review if buyers object |
+| 6 | Do viewers count as users? | No. People who only look are free; people who create or update are paid users |
 | 7 | Only active projects count toward the limit? | Yes |
 | 8 | May the Platform Admin extend a trial? | Yes, as a setting (default stays 7 days) |
 | 9 | Add Excel import and export, and sample data? | Import and export: **agreed 2027-01-01**. Sample data: suggest yes (CR-001) |
 | 10 | Can you do 8–10 interviews and name 3 possible pilots? | Yes, during phase 03 |
 | 11 | Will you get tax and legal advice (VAT abroad, PDPL, AI data)? | Yes, before phase 04 ends |
 | 12 | Which features from section 2.1 do you want? | The six marked Add (CR-001) |
+| 13 | AI is used only inside the platform. Do custom MCP servers (in the Idea Brief) stay in scope? | Move them to a later version |
