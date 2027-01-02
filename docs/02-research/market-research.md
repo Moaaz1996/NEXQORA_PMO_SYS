@@ -2,7 +2,8 @@
 
 | Version | Date | Author | Status |
 |---|---|---|---|
-| 1.0 | 2027-01-01 | market-analyst | In review |
+| 1.0 | 2027-01-01 | market-analyst | First version |
+| 2.0 | 2027-01-02 | market-analyst | In review. Follows CR-001 (PMO and workspace structure) and the prices agreed by the owner |
 
 **How to read this document.** `[S1]` points to the source list in section 12. **Estimate** means we calculated or assumed it. USD is converted at 3.75 SAR per USD [S60]. **No customer interviews were done.** Nothing here proves that a customer will pay.
 
@@ -10,10 +11,10 @@
 
 - **Recommendation: Go, with conditions.** The need is real, but the market is crowded. Talk to buyers before and during the build.
 - **Arabic alone is not unique.** Celoxis, Zoho Projects, ClickUp (beta) and several Saudi or Arabic-first tools offer Arabic (section 4).
-- **Our angle:** portfolio view for PMOs, partner and product records, full Arabic and English, a price per organisation, and AI with the customer's own key. The combination is our claim. We did not find it in one product, but we did not test every product.
-- **Proposed price (SAR, excluding VAT):** Starter 449, Business 1,299, Enterprise from 3,499 per month. Yearly = 10 months (16.7% off).
+- **Our angle:** a PMO follows many separate workspaces in one page, each with its own partner and product records, full Arabic and English, a price per organisation, and AI with the customer's own key. The combination is our claim. We did not find it in one product, but we did not test every product.
+- **Agreed prices (SAR per month, excluding VAT):** workspace plans 449 / 1,299 / from 3,499; PMO plans 1,499 / 3,299 / from 6,999. Yearly = 10 months (16.7% off). Not yet tested with customers.
 - **Payment:** Moyasar in SAR, plus bank transfer against an invoice. Fallback for foreign customers: Paddle (merchant of record).
-- **Closest rival on price:** Celoxis Core, USD 10 per user with portfolio management included. It costs the same as us up to 25 users (section 7.4).
+- **Closest rival on price:** Celoxis Core, USD 10 per user with portfolio management included. It costs the same as our workspace plans up to 25 users (section 7.4).
 - **Biggest risks:** building everything before any customer test (A1), and data location. monday.com, Atlassian and Supabase show **no Saudi region** in their region lists [S55][S56][S57].
 - **Saudi market estimate:** about 3,000 reachable organisations, about SAR 33 million a year (USD 9 million). Low confidence.
 
@@ -23,46 +24,46 @@ The owner decided that the full system is released once. So MoSCoW shows **build
 
 | # | Feature idea | Theme | MoSCoW (v1) | Rationale |
 |---|---|---|---|---|
-| 1 | One portfolio page: status, progress, owner, late items | Portfolio | Must | Main problem in the brief |
-| 2 | Programs, dashboards, reports, export to Excel/PDF | Portfolio | Must | 44% of respondents in one survey are dissatisfied with PMO reporting [S40] |
+| 1 | PMO page: all linked workspaces, status, progress, late items | PMO | Must | Main problem in the brief |
+| 2 | Dashboards, reports, export to Excel/PDF | Portfolio | Must | 44% of respondents in one survey are dissatisfied with PMO reporting [S40] |
 | 3 | Automatic weekly status report, editable before sending | Portfolio | Must | 72% spend half a day or more a month collating reports [S40] |
 | 4 | Templates, phases, Gantt, Kanban, roadmap, dependencies | Planning | Must | Standard in competing tools |
-| 5 | Project requests with PMO approval | Planning | Must | PMO governance |
+| 5 | PMO creates, links and invites workspaces; user limit per workspace | PMO | Must | New structure (CR-001) |
 | 6 | Workload, risks, simple budget, audit log | Control | Must | PMO and enterprise need |
 | 7 | Partner and product records, contacts, documents, meetings | Records | Must | Main difference from general tools |
 | 8 | Arabic RTL and English, mixed-text handling, Arabic reports | Localisation | Must | Users ask for it [S22][S24] |
 | 9 | Hijri and Gregorian dates, Saudi working week and holidays | Localisation | Should | An Arabic-first tool already has Hijri dates [S17] |
-| 10 | Excel import for projects and tasks | Adoption | Must | Buyers move from spreadsheets (assumption). **Owner agreed import and export on 2027-01-01.** Import is not in the brief |
+| 10 | Excel import for products, partners and tasks | Adoption | Must | Buyers move from spreadsheets (assumption). In the brief since CR-001 |
 | 11 | Sample demo data in a new or trial workspace | Adoption | Should | A 7-day trial is short. Not in the brief |
 | 12 | AI chat, drafts, minutes, summaries (own key) | AI | Must | In the brief |
 | 13 | AI key setup wizard with step guide, test button and spend tips | AI | Must | Lowers own-key friction [S36][S37] |
 | 14 | Roles, permissions, Microsoft and Google sign-in | Access | Must | In the brief |
-| 15 | Microsoft 365, Teams, Google, Slack, Jira, GitHub, API, webhooks, MCP | Integrations | Must (Microsoft first) / Should (others) | Large scope. Cut order if late: MCP, GitHub, Slack |
+| 15 | Microsoft 365, Teams, Google, Slack, Jira, GitHub, API, webhooks | Integrations | Must (Microsoft first) / Should (others) | Large scope. Cut order if late: GitHub, Slack |
 | 16 | System credential records (hidden, logged) | Records | Should | In the brief. High security duty |
 | 17 | Plans, add-ons, trial, ZATCA invoices, bank-transfer marking | Billing | Must | Needed to get paid. Bank transfer is a proposed addition |
 | 18 | Billing screen that shows when a bigger plan is cheaper | Billing | Should | Avoids surprise add-on costs (section 7) |
 | 19 | Native mobile apps | Platform | Won't | Out of scope in the brief |
-| 20 | Full accounting or ERP, public self-registration, paid AI usage | Scope | Won't | Out of scope in the brief |
+| 20 | Full accounting or ERP, public self-registration, partner login, paid AI usage, custom MCP servers | Scope | Won't | Out of scope for v1 in the brief |
 
 ### 2.1 Features worth taking from competitors
 
-None of these is in the Idea Brief. They are proposals until the owner accepts them.
+The rows marked "Added" are in the Idea Brief since CR-001.
 
 | Feature | Seen in | Suggestion | Why |
 |---|---|---|---|
-| Baseline: compare the original plan with today's dates | Celoxis, all plans [S9] | Add | Shows how late a project is, and why |
-| Automatic project health (red, amber, green) | Celoxis Essentials and above [S9] | Add | Less manual reporting; gives AI alerts clear data |
-| Issue log next to the risk list | Celoxis Essentials and above [S9] | Add | Standard PMO record |
-| Custom fields | Celoxis, limited by plan [S9] | Add | Each PMO tracks different data |
-| Simple automations ("when a task is late, notify the owner") | monday Standard and above [S1]; Asana Starter and above [S2] | Add | Saves follow-up work |
-| View-only portal for partners | Celoxis Business, client portal [S9] | Add | Fits our partner and product records |
-| Goals linked to projects | Asana Advanced [S2] | Later | Useful for large PMOs, not needed first |
+| Baseline: compare the original plan with today's dates | Celoxis, all plans [S9] | Added | Shows how late a product is, and why |
+| Automatic health (red, amber, green) | Celoxis Essentials and above [S9] | Added | Less manual reporting; gives AI alerts clear data |
+| Issue log next to the risk list | Celoxis Essentials and above [S9] | Added | Standard PMO record |
+| Custom fields | Celoxis, limited by plan [S9] | Added | Each PMO tracks different data |
+| Simple automations ("when a task is late, notify the owner") | monday Standard and above [S1]; Asana Starter and above [S2] | Added | Saves follow-up work |
+| View-only portal for partners | Celoxis Business, client portal [S9] | No | Owner decided that partners cannot log in |
+| Goals linked to products | Asana Advanced [S2] | Later | Useful for large PMOs, not needed first |
 | Capacity planning for future months | Celoxis, all plans [S9] | Later | Workload view comes first |
 | Timesheets, billing | Celoxis [S9] | No | Close to accounting, which is out of scope |
 
 ## 3. Market definition & size
 
-**Target market:** organisations that run many projects at once and have a PMO or someone doing PMO work. Saudi Arabia first, then companies worldwide. B2B.
+**Target market:** PMOs that follow several organisations or teams, and organisations that track their own products, partners and work. Saudi Arabia first, then companies worldwide. B2B.
 
 ### 3.1 Facts
 
@@ -87,9 +88,9 @@ None of these is in the Idea Brief. They are proposals until the owner accepts t
 Assumptions behind the numbers (none are measured):
 
 - 2,000 large organisations. No official count was found.
-- 15% of medium and large organisations run enough projects and would buy a cloud PMO tool.
-- Average yearly contract SAR 10,940 = 50% Starter (4,490) + 40% Business (12,990) + 10% Enterprise (34,990), without add-ons.
-- The 10 workspaces in year 1 follows the brief target of 5 paying workspaces in 6 months.
+- 15% of medium and large organisations have enough work to track and would buy a cloud PMO tool.
+- Average yearly contract SAR 10,940 = 50% Starter (4,490) + 40% Business (12,990) + 10% Enterprise (34,990), without add-ons. PMO plans cost more but are not included, because the number of PMOs is not known.
+- The 10 workspaces in year 1 follows the brief target of 5 paying customers in 6 months.
 - Public sector bodies are not counted separately. They may be large buyers but have hosting rules (section 9).
 
 ### 3.3 Trends and drivers
@@ -165,7 +166,7 @@ All prices were checked on **2027-01-01**. Taxes are normally extra. "$" pages o
 
 | Feature | Us (planned) | monday | Celoxis | Zoho Projects |
 |---|---|---|---|---|
-| Portfolio view | All plans | Enterprise [S1] | All tiers [S9] | – |
+| One page for many teams | Yes, PMO plans | Enterprise [S1] | All tiers [S9] | – |
 | Arabic | Yes, with RTL, day one | Not listed [S20] | Yes; RTL layout not confirmed [S29] | Yes [S27] |
 | Partner and product records | Yes | – | – | – |
 | Price per organisation | Yes | No | No | No |
@@ -192,19 +193,19 @@ We found few recent PMO complaints on Reddit or Hacker News. One search was reje
 **These are assumptions, not real people.** Check them in interviews.
 
 ### Persona 1 — "Noura", PMO manager (primary)
-- Context: Saudi company, 200–1,000 employees, 30–80 active projects. Works in Arabic and English.
-- Goals: one true view; fewer late surprises; quick management report.
+- Context: follows 5–15 organisations or teams, each with its own workspace. Works in Arabic and English.
+- Goals: one page for all workspaces; fewer long meetings; fewer late surprises; quick management report.
 - Pains: chases updates by chat and email; builds slides by hand.
 - Current tools: Excel, email, Teams or WhatsApp, some project tool in one department.
 - Buying trigger: a leadership request for a portfolio report; a new PMO; an old tool retired.
 - Objections: "Will teams really update it?" "Where is our data?" "Is it cheaper than what we have?"
 
-### Persona 2 — "Faisal", project manager
-- Context: runs 3–6 projects, some with partners and vendors.
-- Goals: plan fast, see actions, keep partner contacts and documents together.
-- Pains: double entry; information in many places.
+### Persona 2 — "Faisal", Workspace Admin (CEO or head of product)
+- Context: runs one organisation with its own products, partners and team. May or may not have a PMO above.
+- Goals: see what is late, keep partner contacts, documents and credentials together, control who sees what.
+- Pains: double entry; information in many places; repeated status meetings.
 - Current tools: spreadsheets, shared folders, email.
-- Trigger / objections: accepts the tool if updating takes minutes. Rejects long forms.
+- Trigger / objections: accepts the tool if updating takes minutes. Asks what exactly the PMO can see.
 
 ### Persona 3 — "Khalid", IT and security approver
 - Context: must approve any cloud tool that holds company data.
@@ -226,20 +227,21 @@ journey
     Hits a reporting problem: 2: Noura
     Finds the landing page and sends the interest form: 4: Noura
   section Evaluate
-    Platform Admin creates a trial workspace: 3: Noura, Platform Admin
-    Loads real or sample projects: 2: Noura
+    Platform Admin invites her, she chooses PMO: 4: Noura, Platform Admin
+    Creates workspaces and adds their admins: 4: Noura
+    Workspace admins invite employees and add data: 2: Workspace admins
     Adds the AI key with IT help: 2: Noura, IT
-    Sees the portfolio page: 5: Noura
+    Sees all workspaces in one page: 5: Noura
   section Buy
     IT and security review: 2: Noura, IT
     Director approves plan and invoice: 3: Noura, Director
   section Use
-    Teams update projects weekly: 3: Project managers
+    Teams update their work weekly: 3: Workspace admins, Employees
     Sends the weekly report: 5: Noura
-    Renews and adds users: 4: Noura, Director
+    Adds workspaces and users: 4: Noura, Director
 ```
 
-Weak points: manual workspace creation adds waiting time; 7 days may end before IT approves; the AI key needs another team.
+Weak points: the value appears only after the workspace admins add data; 7 days may end before IT approves; the AI key needs another team.
 
 ## 7. Pricing & business model options
 
@@ -249,44 +251,56 @@ Weak points: manual workspace creation adds waiting time; 7 days may end before 
 |---|---|---|---|
 | A. Per user | Like monday or Asana | Simple to compare; grows with use | Not the owner decision; punishes wide use |
 | B. Flat, unlimited | Like Basecamp | Very simple | Large customers pay too little; not the owner decision |
-| **C. Plans with limits and add-ons (decided)** | Per workspace | Predictable for buyer; grows with customer | Needs clear upgrade rules |
+| **C. Plans with limits and add-ons (decided)** | PMO plans and workspace plans | Predictable for buyer; grows with customer | Needs clear upgrade rules |
 | D. Setup or training service | One-time fee, quoted | Helps adoption, early cash | Needs people; optional, outside v1 software |
 
-### 7.2 Proposed prices (all **excluding 15% VAT**)
+### 7.2 Prices agreed by the owner on 2027-01-02 (all **excluding 15% VAT**)
+
+**Workspace plans**, for an organisation without a PMO:
 
 | | Starter | Business | Enterprise (from) |
 |---|---|---|---|
 | Monthly | SAR 449 (about USD 120) | SAR 1,299 (about USD 346) | SAR 3,499 (about USD 933) |
-| Monthly with VAT | SAR 516.35 | SAR 1,493.85 | SAR 4,023.85 |
-| Yearly | SAR 4,490 (about USD 1,197) | SAR 12,990 (about USD 3,464) | SAR 34,990 (about USD 9,331) |
+| Yearly | SAR 4,490 | SAR 12,990 | SAR 34,990 |
 | Users included | 10 | 30 | 100 |
-| Active projects included | 15 | 60 | 250 |
-| Extra user, per month | SAR 45 (USD 12) | SAR 39 (USD 10.40) | SAR 32 (USD 8.50) |
-| Extra active project, per month | SAR 20 (USD 5.30) | SAR 15 (USD 4) | SAR 12 (USD 3.20) |
+| Extra user, per month | SAR 45 | SAR 39 | SAR 32 |
+
+**PMO plans**, where the PMO pays for all its workspaces, created or invited:
+
+| | Starter | Business | Enterprise (from) |
+|---|---|---|---|
+| Monthly | SAR 1,499 (about USD 400) | SAR 3,299 (about USD 880) | SAR 6,999 (about USD 1,866) |
+| Yearly | SAR 14,990 | SAR 32,990 | SAR 69,990 |
+| Workspaces included | 3 | 8 | 20 |
+| Users included, all workspaces together | 30 | 75 | 200 |
+| Extra workspace, per month | SAR 199 | SAR 179 | SAR 149 |
+| Extra user, per month | SAR 45 | SAR 39 | SAR 32 |
 
 - Yearly price of an add-on = 10 x the monthly price.
-- "Active" means not closed or archived, so finished projects do not cost money. Confirm this rule in phase 03.
-- Users and projects are counted per workspace, not per project. A person in five projects counts once. Employees who update tasks count as users.
-- View-only users and partners in the partner portal are free in this proposal (open question 6). Celoxis also lists read-only and client users as free [S9], and Wrike lists free viewers [S5].
+- The PMO divides its users between its workspaces with a limit for each one.
+- Example: PMO Business with 10 workspaces and 90 users = 3,299 + 2 x 179 + 15 x 39 = SAR 4,242 per month.
+- All prices are Platform Admin settings.
 
 **Yearly discount: 2 months free (16.7%).** Competitors: monday 18% [S1], Asana up to 18% [S2], Jira up to 17% [S6], ProjectManager 16–17% [S13], Smartsheet about 21–25% [S3], ClickUp about 25–32% from list price [S4], ProofHub 10% [S14]. It stays a Platform Admin setting.
 
 ### 7.3 Feature split
 
+Proposed split. The same levels apply to both families. Every PMO plan also has the PMO page, workspace linking, and user limits.
+
 | Feature | Starter | Business | Enterprise |
 |---|---|---|---|
-| Projects, templates, phases, Gantt, Kanban, roadmap | Yes | Yes | Yes |
-| Portfolio page, basic dashboards and export | Yes | Yes | Yes |
-| Arabic and English, roles, Microsoft/Google sign-in, authenticator app | Yes | Yes | Yes |
-| Partner and product records, documents, meetings | Yes | Yes | Yes |
+| Products, partners, services, documents, meetings | Yes | Yes | Yes |
+| Phases, templates, Gantt, Kanban, roadmap, baseline | Yes | Yes | Yes |
+| Dashboard, automatic health, Excel import, Excel and PDF export | Yes | Yes | Yes |
+| Arabic and English, permissions, Microsoft/Google sign-in, authenticator app | Yes | Yes | Yes |
+| Credentials, with password protection | Yes | Yes | Yes |
+| Risks and issue log | Yes | Yes | Yes |
 | AI chat, drafts, minutes, summaries (own key) | Yes | Yes | Yes |
 | Email and in-app notifications, support form | Yes | Yes | Yes |
-| Programs, project requests and approval, custom dashboards | – | Yes | Yes |
-| Workload, risks, budget | Risks only | Yes | Yes |
-| AI risk and delay alerts, weekly reports across projects | – | Yes | Yes |
+| Workload, budget, custom fields, automations | – | Yes | Yes |
+| AI risk and delay alerts, weekly reports | – | Yes | Yes |
 | Microsoft 365, Google, Slack, GitHub, Jira (with import) | – | Yes | Yes |
-| System credential records | – | Yes | Yes |
-| API, webhooks, custom MCP servers | – | – | Yes |
+| API and webhooks | – | – | Yes |
 | Audit log view and export | – (recorded, not shown) | 12 months | Full |
 | Priority support and onboarding | – | – | Yes |
 
@@ -294,7 +308,7 @@ Security features (sign-in, encryption, logging of password views) are never an 
 
 ### 7.4 Total cost compared (USD per month, yearly billing)
 
-Ours = yearly price / 12, cheapest plan that fits the user count, projects within limits. Competitors = list price x users. Excludes VAT and AI usage.
+Ours = yearly price / 12, cheapest workspace plan that fits the user count. Competitors = list price x users. Excludes VAT and AI usage.
 
 | Users | **Ours** | monday Standard / Pro | Asana Advanced | Smartsheet Business | Wrike Business | Celoxis Core / Essentials | Microsoft Plan 3 | Zoho Enterprise | Basecamp Pro Unlimited |
 |---|---|---|---|---|---|---|---|---|---|
@@ -321,28 +335,38 @@ Notes: monday sends teams over 40 users to a quote [S1], so its 50 and 100 user 
 
 So we must win on partner and product records, full Arabic, PMO depth and local service, not on price.
 
+**PMO plans compared** (USD per month, yearly billing, same method, included users only):
+
+| Plan | **Ours** | Zoho Enterprise | Celoxis Core | monday Standard | Asana Advanced |
+|---|---|---|---|---|---|
+| PMO Starter, 30 users | **333** | 270 | 300 | 360 | 750 |
+| PMO Business, 75 users | **733** | 675 | 750 | 900 | 1,874 |
+| PMO Enterprise, 200 users | **1,555** | 1,800 | 2,000 | 2,400 | 4,998 |
+
+Ours: 1,499, 3,299 and 6,999 x 10 / 12 / 3.75. Competitors: users x USD 9, 10, 12 and 24.99. PMO Starter costs more than Zoho and Celoxis Core, so its value must come from separate workspaces and partner records.
+
 ### 7.5 Break-even checks
 
 | Check | Result |
 |---|---|
-| Starter + extra users vs Business (within 15 projects) | Equal near 29 users. At 28: SAR 1,259 < 1,299. At 29: SAR 1,304 > 1,299 |
-| At 25 users | Starter SAR 1,124; Business SAR 1,299. SAR 175 more buys 5 more users, 45 more projects and Business features. Upgrading is rational |
-| Starter + extra projects vs Business (10 users) | Business becomes cheaper from 58 projects (SAR 1,309 vs 1,299) |
-| Mixed add-ons on Starter | Starter is dearer than Business when 45 x extra users + 20 x extra projects is more than SAR 850 |
-| Business + extra users vs Enterprise | Enterprise cheaper from 87 users (SAR 3,522 vs 3,499) |
-| Business + extra projects vs Enterprise (30 users) | Enterprise cheaper from 207 projects (SAR 3,504 vs 3,499) |
+| Workspace Starter + extra users vs Business | At 28 users: SAR 1,259 < 1,299. At 29: SAR 1,304 > 1,299. Business is cheaper from 29 |
+| Workspace Business + extra users vs Enterprise | Enterprise is cheaper from 87 users (SAR 3,522 vs 3,499) |
+| PMO Starter + extra users vs PMO Business | PMO Business is cheaper from 71 users (SAR 3,344 vs 3,299) |
+| PMO Business + extra users vs PMO Enterprise | PMO Enterprise is cheaper from 170 users (SAR 7,004 vs 6,999) |
+| PMO plan vs one workspace plan with the same users | The PMO plan is always a little dearer, so a single organisation has no reason to buy it: 30 users 1,499 vs 1,299; 75 users 3,299 vs 3,054; 200 users 6,999 vs 6,699 |
+| PMO Business vs 8 separate Business workspaces | SAR 3,299 (75 users in total) vs 10,392 (240 users). The PMO pays for the users it needs |
 
-Each break-even comes before the bigger plan's limit is full, so upgrading is never irrational. A smaller plan can cost more than a bigger one after the break-even. **Rule to add in phase 03:** the billing screen must show when the next plan is cheaper.
+Each break-even on users comes before the bigger plan is full, so upgrading is rational. **Rule to add in phase 03:** the billing screen must show when the next plan is cheaper.
 
 ### 7.6 Trial (7 days, settings can change)
 
 | In the trial | Not in the trial |
 |---|---|
-| Projects, Gantt, Kanban, portfolio page, dashboards | API, webhooks, custom MCP |
-| Templates, sample data, Arabic and English | External integrations, except Microsoft/Google sign-in |
-| Partner and product records, documents, meetings | System credential records |
-| AI with the customer's own key | Bulk export of all data |
-| Limits: 5 users, 3 projects | – |
+| Products, partners, documents, meetings, phases, Gantt, Kanban, dashboards | API and webhooks |
+| Templates, Arabic and English | External integrations, except Microsoft/Google sign-in |
+| PMO page, when the first user chose PMO | Credentials |
+| AI with the customer's own key | Export of all data |
+| Limits: 5 users; for a PMO, 2 workspaces | – |
 
 Start the 7 days when the first Workspace Admin signs in, not when the workspace is created. Other tools give longer trials: monday 14 days [S1], Basecamp 30 days [S8].
 
@@ -367,7 +391,7 @@ Start the 7 days when the first Workspace Admin signs in, not when the workspace
 | Moyasar | Fee not published | Ask for a quote |
 
 **Recommendation**
-1. **Launch:** Moyasar for all card payments, prices in SAR, plus bank transfer for yearly and Enterprise. One billing system, as in the brief.
+1. **Launch:** Moyasar for all card payments, prices in SAR, plus bank transfer for yearly and Enterprise. One billing system.
 2. **Fallback:** Paddle for customers outside the GCC, added when foreign cards fail or an adviser says we must collect foreign taxes. It is a second billing integration, so keep billing replaceable in phase 04.
 3. **Before phase 04:** ask Moyasar in writing about (a) foreign-issued cards, (b) recurring mada and international cards, (c) fees, (d) multi-currency eligibility, (e) subscription activation.
 
@@ -421,16 +445,13 @@ Start the 7 days when the first Workspace Admin signs in, not when the workspace
 | A6 | Per-workspace plans with paid add-ons are acceptable | **Partly supported** | Flat plans with limits exist (Basecamp, ProofHub, Fareeqy) [S8][S14][S17]. Enterprise PMO buyers' view not tested. Per-user pricing is the norm in PPM |
 | A7 | Moyasar and SAR are enough for first customers | **Partly supported** | Fine for Saudi card payers [S61][S64]. Foreign acceptance not confirmed; large buyers may want bank transfer (assumption) |
 
-### 9.2 Where findings disagree with the brief
+### 9.2 Changes to the brief that came from this research
 
-1. **Section 5:** Arabic and English from day one is a strength, but not a unique one.
-2. **Section 6:** payment is Moyasar only. We propose also bank transfer, and later possibly Paddle. This changes the brief.
-3. **Section 9:** "Hosting decided in phase 04" is still fine, but hosting now affects who we can sell to. The preferred technology (Supabase) has no Middle East managed region [S57].
-4. **New items not in the brief:** data stored in Saudi Arabia (owner decision), Excel import (owner agreed), competitor features in section 2.1, sample data, bank-transfer marking, trial extension.
+CR-001 was merged on 2027-01-02. It covers the PMO and workspace structure, two plan families, data stored in Saudi Arabia, Excel import, bank transfer, Paddle later, custom MCP servers later and the features in section 2.1.
 
-Raise **CR-001** for the accepted parts of items 2 to 4 of this list (change to the Idea Brief) before phase 03 uses them. No change request is needed for item 1 if the owner accepts this report.
+Still to know: Arabic and English from day one is a strength, but not a unique one. Managed Supabase has no Middle East region [S57], so phase 04 must choose another way to host.
 
-### 9.3 Interview questions (owner can use; aim for 8–10 PMO or project leaders)
+### 9.3 Interview questions (owner can use; aim for 8–10 PMO leaders and heads of organisations)
 
 1. How do you collect project status today? How long did the last management report take?
 2. What was the last late project you found out about too late? Why?
@@ -442,7 +463,8 @@ Raise **CR-001** for the accepted parts of items 2 to 4 of this list (change to 
 8. Do you have an account with an AI provider? Who could create and pay for an API key?
 9. Show the price table: which plan would you choose? What feels too expensive, and what is suspiciously cheap?
 10. How would you pay: card, bank transfer, purchase order? Monthly or yearly?
-11. Would you join a free pilot and use real projects for 4 weeks?
+11. Would you join a free pilot and use your real work for 4 weeks?
+12. For a PMO: how many organisations or teams do you follow, and would you pay for all of them? For an organisation: what would you not want a PMO to see?
 
 **Go signal (proposed):** at least 5 of 10 describe the problem without prompting, and at least 3 agree to pilot.
 
@@ -460,13 +482,13 @@ The owner decided that customer data is stored in Saudi Arabia. Phase 04 must ch
 
 S74 and S75 are third-party articles, so confirm them with each provider. Location alone does not qualify us to sell to government; other rules apply and need an adviser.
 
-AI scope (owner, 2027-01-01): AI is used only inside the platform and for its reports. Whether custom MCP servers stay in scope is an open question (13).
+AI scope (owner, 2027-01-01): AI is used only inside the platform and for its reports. Custom MCP servers come in a later version.
 
 Proposed AI rule: AI is off until the Workspace Admin turns it on, and the screen says where the data goes.
 
 ## 10. Unique value proposition
 
-**For PMOs in Saudi Arabia and the region that run projects with partners and products, NEXQORA is one Arabic and English workspace that shows every project, its owner and what is late, priced per organisation in riyals, with AI that runs on the customer's own key.**
+**For PMOs and organisations in Saudi Arabia and the region that work with partners and products, NEXQORA is one Arabic and English platform. Each organisation has its own workspace, and a PMO sees the progress of all its workspaces in one page. It is priced in riyals, with AI that runs on the customer's own key.**
 
 Each part must be proven in pilots. "Data stored in Saudi Arabia" can be added once phase 04 confirms how.
 
@@ -484,14 +506,14 @@ Conditions:
 
 Proposed v1 scope (Must-haves):
 - Workspaces, users, roles, Microsoft/Google sign-in, authenticator app, landing page with interest form.
-- Portfolio, programs, dashboards, reports, exports, automatic weekly report.
-- Templates, phases, Gantt, Kanban, roadmap, dependencies, project requests.
-- Workload, risks, simple budget, audit log.
+- PMO page, linking and invitations, user limits, dashboards, reports, Excel import and export, automatic weekly report.
+- Templates, phases, Gantt, Kanban, roadmap, dependencies, baseline, automatic health.
+- Workload, risks, issue log, simple budget, custom fields, automations, audit log.
 - Partner and product records, documents, meetings.
 - AI with own key, with setup wizard.
 - Plans, add-ons, trial, Moyasar, ZATCA invoices, Platform Admin settings, support and help.
-- Arabic and English, responsive web. Microsoft 365 integration and Excel import.
-- Should-haves (still planned, cut first if needed): other integrations, API, webhooks, MCP, credential records, Hijri dates, sample data.
+- Arabic and English, responsive web. Microsoft 365 integration.
+- Should-haves (still planned, cut first if needed): other integrations, API, webhooks, Hijri dates, sample data.
 
 ## 12. Sources
 
@@ -580,18 +602,12 @@ Could not be read: Monsha'at Q2 2025 report (site rules unreadable); one Paddle 
 
 ## 13. Open questions
 
-| # | Question for the owner | Suggested answer |
-|---|---|---|
-| 1 | Do you accept the prices and limits in 7.2? | Yes, as starting settings; test them in interviews |
-| 2 | Do you accept yearly = 2 months free? | Yes |
-| 3 | Add bank transfer for yearly and Enterprise? | Yes (needs CR-001) |
-| 4 | Prepare Paddle as a fallback for foreign customers? | Not at launch; keep the design open |
-| 5 | Will you target government and banks in year 1? | Private companies first. Government later, after the extra rules are checked. Data will be stored in Saudi Arabia (owner, 2027-01-01) |
-| 6 | Do viewers count as users? | No. People who only look are free; people who create or update are paid users |
-| 7 | Only active projects count toward the limit? | Yes |
-| 8 | May the Platform Admin extend a trial? | Yes, as a setting (default stays 7 days) |
-| 9 | Add Excel import and export, and sample data? | Import and export: **agreed 2027-01-01**. Sample data: suggest yes (CR-001) |
-| 10 | Can you do 8–10 interviews and name 3 possible pilots? | Yes, during phase 03 |
-| 11 | Will you get tax and legal advice (VAT abroad, PDPL, AI data)? | Yes, before phase 04 ends |
-| 12 | Which features from section 2.1 do you want? | The six marked Add (CR-001) |
-| 13 | AI is used only inside the platform. Do custom MCP servers (in the Idea Brief) stay in scope? | Move them to a later version |
+Answered by the owner (2027-01-01 and 2027-01-02): prices, yearly discount, bank transfer, Paddle later, private companies first, Saudi data storage, Excel import and export, features, AI scope, custom MCP servers later.
+
+| # | Question | Suggested answer | When |
+|---|---|---|---|
+| 1 | Does a user who can only view count as a paid user? | No, view-only users are free. Celoxis lists read-only users as free [S9] and Wrike lists free viewers [S5] | Phase 03 |
+| 2 | Add sample data in a trial, and let the Platform Admin extend a trial? | Yes to both | Phase 03 |
+| 3 | Can you do 8–10 interviews and name 3 possible pilots? | Yes, during phase 03 | Phase 03 |
+| 4 | Can Moyasar take foreign cards and repeat payments, and at what fee? | Ask Moyasar in writing | Before phase 04 |
+| 5 | Who gives tax and legal advice (VAT abroad, PDPL, AI data)? | Choose an adviser | Before phase 04 ends |
