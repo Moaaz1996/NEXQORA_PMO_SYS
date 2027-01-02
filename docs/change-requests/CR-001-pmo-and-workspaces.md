@@ -29,16 +29,18 @@ All changes are in `docs/01-idea/idea-brief.md`.
 | 7 | 9 | Hosting location decided in phase 04 | Data stored in Saudi Arabia | Decided |
 | 8 | 4 | Export only | Excel import and export | Decided |
 | 9 | 4 | AI across projects | AI inside the platform and for its reports only | Decided |
-| 10 | 4, 8 | Custom MCP servers in v1 | Later version | Suggested |
-| 11 | 4 | Not stated | Baseline, automatic health, issue log, custom fields, simple automations | Suggested |
-| 12 | 6 | Moyasar only | Also bank transfer; Paddle later for customers abroad | Suggested |
+| 10 | 4, 8 | Custom MCP servers in v1 | Later version | Suggested, owner agreed 2027-01-02 |
+| 11 | 4 | Not stated | Baseline, automatic health, issue log, custom fields, simple automations | Suggested, owner agreed 2027-01-02 |
+| 12 | 6 | Moyasar only | Also bank transfer; Paddle later for customers abroad | Suggested, owner agreed 2027-01-02 |
 | 13 | 4 | Project requests with approval, programs | Removed, because there are no projects | Follows from 1 |
-| 14 | 7 | KPI: at least 3 active projects | KPI: at least 1 product and 10 tasks | Suggested |
+| 14 | 7 | KPI: at least 3 active projects | KPI: at least 1 product and 10 tasks | Suggested, owner agreed 2027-01-02 |
 | 15 | 4 | Not stated | The PMO adds only Workspace Admins, and sets and changes a user limit per workspace | Decided |
 | 16 | 4 | Products and partners shared across the workspace | Partner products are chosen from the product list; phases and delivery only under a partner | Decided |
 | 17 | 4 | Not stated | Partner documents appear automatically in the product's documents page, in a section per partner | Decided |
 | 18 | 4 | Not stated | List of workspace sections, from the owner's diagram | Decided |
-| 19 | 4 | Not stated | Our Credentials holds URLs and IP addresses; usernames and passwords stay with services and partner products | Read from the owner's diagram; confirm |
+| 19 | 4 | Not stated | Our Credentials holds URLs and IP addresses; usernames and passwords stay with services and partner products | Decided |
+| 20 | 4 | Not stated | Separate login address for the Platform Admin | Decided |
+| 21 | 4 | Not stated | Partner sections in product documents follow partner permission; a user limit cannot go below current users | Decided |
 
 ## 4. Impact
 | Area | Impact |
@@ -52,4 +54,4 @@ All changes are in `docs/01-idea/idea-brief.md`.
 BR/FR/RULE/EC/US/TC/API/ADR: none exist yet.
 
 ## 6. Decision (owner)
-Merging this CR PR = approval of all rows, including the suggested ones. Gate file(s) `revision:` bumped: `gates/01-idea.approved` to 2.
+Merging this CR PR = approval of all rows. Gate file(s) `revision:` bumped: `gates/01-idea.approved` to 2.
