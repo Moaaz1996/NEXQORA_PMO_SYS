@@ -43,7 +43,7 @@ Scale 1–5. Score = probability × impact. Values are our judgement, not measur
 | R-11 | The permission system is too hard for admins | 3 | 3 | 9 | Ready sets (for example "Partner manager"), "View as user" check in phase 04 design | Solution architect |
 | R-12 | PDPL rules change before launch | 3 | 3 | 9 | Check in phase 04 and before launch | Moaaz, adviser |
 | R-13 | A late bank transfer or failed card locks a paying customer, because there is no grace period | 3 | 4 | 12 | Invoice 14 days before, card tried 24 hours before, warnings (EC-061) | Platform Admin |
-| R-14 | A customer learns that NEXQORA viewed its workspace and was not told | 2 | 4 | 8 | View only, secrets hidden, own log, a general sentence in the terms, adviser checks it | Moaaz, adviser |
+| R-14 | A customer learns that NEXQORA viewed its workspace and was not told | 2 | 5 | 10 | The owner decided not to inform customers. View only, secrets hidden, own log. Adviser checks RULE-111 against the PDPL before launch | Moaaz, adviser |
 | R-15 | The glass style makes text hard to read or pages slow | 3 | 3 | 9 | Limits in PRD section 7, NFR-002, NFR-011, checked in phases 04 and 08 | Solution architect |
 
 ## 3. Dependencies & assumptions

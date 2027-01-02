@@ -253,7 +253,7 @@ flowchart TD
     J -- Yes --> M([Open everything, new period starts])
   end
   subgraph Admin
-    H --> I[See only the page to pay. Admins of a PMO's workspaces can also export]
+    H --> I[Login works, only the plan page opens. Admins of a PMO's workspaces can also export]
     I --> J
   end
 ```

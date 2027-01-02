@@ -798,8 +798,8 @@ The Workspace Admin can also do everything a member can.
 1. System starts the trial at the first login.
 2. System warns 7, 3 and 1 days before the end.
 3. Plan or trial ends without payment.
-4. System locks the workspace at once.
-5. Admin pays within 30 days.
+4. System closes all features at once, login still works.
+5. Admin opens the plan page and pays within 30 days.
 6. System opens everything again.
 
 **Alternative flows**

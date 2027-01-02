@@ -281,7 +281,7 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 | FR-108 | Buy and reduce add-ons, and change or cancel a plan | Must | BR-020, RULE-091, 092, 093 | Price for all the days left is shown before confirming. Add-ons end with the plan |
 | FR-109 | Show a billing page: plan, used places, workspaces and storage, next payment, invoices, and when a bigger plan is cheaper | Must | BR-020, RULE-094 | Needs the Billing permission |
 | FR-110 | Make tax invoices and credit notes and send them to ZATCA | Must | BR-021, RULE-099, 100 | Arabic and English PDF |
-| FR-111 | Lock a workspace, or a PMO with its workspaces, when the plan or trial ends unpaid, and open it again after payment | Must | BR-020, RULE-087, 088 | Locked at once, data kept for 30 days |
+| FR-111 | Lock a workspace, or a PMO with its workspaces, when the plan or trial ends unpaid, and open it again after payment | Must | BR-020, RULE-087, 088 | Login works, all features are closed, and the admin can open only the plan page. Data kept for 30 days |
 | FR-112 | Cancel the own plan of a workspace on the day it joins a PMO | Must | BR-020, RULE-085, 086 | No second bill, no money back |
 
 ### F-22 Platform administration
@@ -293,7 +293,7 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 | FR-115 | Manage platform sub admins with permissions and a list of customers | Must | BR-022, RULE-021 | – |
 | FR-116 | Manage workspace categories and phase templates per category | Must | BR-011, BR-022, RULE-053, 054 | – |
 | FR-117 | Manage plans, prices, limits, features, add-ons, discount, trial, payment types and all numbers marked "setting" | Must | BR-022, RULE-095, 097 | No code change needed |
-| FR-118 | Let the Platform Admin open a customer's workspace, view only | Must | BR-001, BR-022, RULE-111 | Nothing can be changed. Secrets hidden. Recorded in the platform log, no message to the customer |
+| FR-118 | Let the Platform Admin open a customer's workspace, view only | Must | BR-001, BR-022, RULE-111 | Nothing can be changed. Secrets hidden. Recorded in the platform log. The customer is not informed |
 | FR-119 | Switch the customer type, change a trial for one customer, and replace a Workspace Admin, with a reason | Must | BR-022, RULE-004, 016, 097 | Logged |
 
 ### F-23 to F-26

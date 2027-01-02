@@ -4,11 +4,11 @@
 |---|---|---|---|
 | 1.0 | 2027-01-02 | business-analyst | In review |
 
-**346 test cases.** One for each scenario in [user-stories.md](user-stories.md), and one for each non-functional requirement. Phase 08 adds more and fills in the results. Nothing has been run yet.
+**347 test cases.** One for each scenario in [user-stories.md](user-stories.md), and one for each non-functional requirement. Phase 08 adds more and fills in the results. Nothing has been run yet.
 
 | Type | Count |
 |---|---|
-| Functional (F) | 138 |
+| Functional (F) | 139 |
 | Negative (N) | 36 |
 | Boundary (B) | 44 |
 | Edge case (E) | 64 |
@@ -21,7 +21,7 @@
 |---|---|
 | Unit | 22 |
 | Integration | 206 |
-| E2E | 101 |
+| E2E | 102 |
 | Manual | 17 |
 
 **Rules for all tests**
@@ -371,79 +371,80 @@ Priority: High = security, money, data loss, or a Must main flow. Medium = other
 | TC-283 | Closed features | US-071, RULE-096 | N | High | A trial | In preconditions | The user opens credentials, integrations, API or data export | Each explains that a plan is needed | Integration | Not run | |
 | TC-284 | Sample data | US-071, RULE-098 | F | High | A new trial with sample data | In preconditions | The admin removes it | All sample records are gone, own records stay, and KPIs never counted it | E2E | Not run | |
 | TC-285 | Second trial | US-071, RULE-096, EC-052 | E | High | A company that had a trial | In preconditions | It asks again with another email of the same domain or VAT number | The Platform Admin sees a warning before inviting | Integration | Not run | |
-| TC-286 | No grace period | US-072, RULE-087 | B | High | A plan that ends on 31 March at 23:59 | In preconditions | 1 April 00:00 comes without payment | All users are locked out, and the admin sees only the page to pay | Integration | Not run | |
-| TC-287 | Warnings | US-072, RULE-087 | F | High | The same plan | In preconditions | 24, 28 and 30 March come | An email is sent each time | Integration | Not run | |
-| TC-288 | Pay on day 12 | US-072, RULE-087 | F | High | A locked workspace on day 12 | In preconditions | The admin pays | Everything opens at once, and the new period starts today | E2E | Not run | |
-| TC-289 | Day 30 and after | US-072, RULE-087 | B | High | A workspace locked on 1 April | In preconditions | 30 April and 1 May come | The data is still there on 30 April, and is deleted on 1 May | Integration | Not run | |
-| TC-290 | Pay in the last minute | US-072, EC-063 | E | High | Deletion is being prepared | In preconditions | The payment arrives | Nothing is deleted and the workspace opens | Integration | Not run | |
-| TC-291 | Card fails on renewal | US-072, EC-061 | E | High | A renewal tomorrow | In preconditions | The card fails 24 hours before the end | The admin is told at once, and another card before the end avoids the lock | Integration | Not run | |
-| TC-292 | Work in progress | US-072, EC-053 | E | High | A user is writing when the plan ends | In preconditions | They press Save | It is refused, and the text stays on screen to copy | E2E | Not run | |
-| TC-293 | PMO is locked | US-072, RULE-088 | F | High | A PMO with 3 workspaces does not pay | In preconditions | Its plan ends | The PMO page and the 3 workspaces are locked, and each admin can export or buy an own plan | E2E | Not run | |
-| TC-294 | PMO pays late | US-072, RULE-088 | F | High | One of the 3 bought an own plan on day 5 | In preconditions | The PMO pays on day 10 | The other 2 open again, and the first stays without a PMO | Integration | Not run | |
+| TC-286 | No grace period | US-072, RULE-087 | B | High | A plan that ends on 31 March at 23:59 | In preconditions | 1 April 00:00 comes without payment | All features close at that moment, and the admin can open only the plan page | Integration | Not run | |
+| TC-287 | Log in while locked | US-072, RULE-087 | F | High | A locked workspace without a PMO | In preconditions | A member logs in, and then asks the server for a task without the screen | The login works, a page says that the workspace waits for its admin to subscribe, and the server refuses the task | E2E | Not run | |
+| TC-288 | Warnings | US-072, RULE-087 | F | High | The same plan | In preconditions | 24, 28 and 30 March come | An email is sent each time | Integration | Not run | |
+| TC-289 | Pay on day 12 | US-072, RULE-087 | F | High | A locked workspace on day 12 | In preconditions | The admin pays | Everything opens at once, and the new period starts today | E2E | Not run | |
+| TC-290 | Day 30 and after | US-072, RULE-087 | B | High | A workspace locked on 1 April | In preconditions | 30 April and 1 May come | The data is still there on 30 April, and is deleted on 1 May | Integration | Not run | |
+| TC-291 | Pay in the last minute | US-072, EC-063 | E | High | Deletion is being prepared | In preconditions | The payment arrives | Nothing is deleted and the workspace opens | Integration | Not run | |
+| TC-292 | Card fails on renewal | US-072, EC-061 | E | High | A renewal tomorrow | In preconditions | The card fails 24 hours before the end | The admin is told at once, and another card before the end avoids the lock | Integration | Not run | |
+| TC-293 | Work in progress | US-072, EC-053 | E | High | A user is writing when the plan ends | In preconditions | They press Save | It is refused, and the text stays on screen to copy | E2E | Not run | |
+| TC-294 | PMO is locked | US-072, RULE-088 | F | High | A PMO with 3 workspaces does not pay | In preconditions | Its plan ends | The PMO Admin can open only the plan page, users of the 3 workspaces can log in but no feature works, and each Workspace Admin can export or buy an own plan | E2E | Not run | |
+| TC-295 | PMO pays late | US-072, RULE-088 | F | High | One of the 3 bought an own plan on day 5 | In preconditions | The PMO pays on day 10 | The other 2 open again, and the first stays without a PMO | Integration | Not run | |
 
 ## Epic E-12 — Platform administration
 
 | TC ID | Title | Story / Rule / EC | Type | Priority | Preconditions | Test data | Steps | Expected result | Automation | Status | Actual / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TC-295 | Dashboard | US-073, RULE-084 | F | High | Active, trial and locked customers | In preconditions | The admin opens the dashboard | Customers, workspaces, users, subscriptions, monthly income, trials that end soon and failed payments are shown | E2E | Not run | |
-| TC-296 | Create | US-073, RULE-002, RULE-022 | F | Medium | The customer form | In preconditions | The admin saves name, category, and the admin's name, role, email and mobile number | The workspace exists, and its admin is invited | E2E | Not run | |
-| TC-297 | Correct a wrong type | US-073, RULE-004 | F | Medium | A customer who chose PMO, without workspaces or a paid plan | In preconditions | The admin changes it to Product based with a reason | It works. With a paid plan it is refused | Integration | Not run | |
-| TC-298 | Trial for one customer | US-073, RULE-097 | F | Medium | A trial on day 5 | In preconditions | The admin sets 14 days with a reason | It ends after 14 days, and other trials do not change | Integration | Not run | |
-| TC-299 | Replace an admin | US-073, RULE-016 | F | Medium | A workspace without a PMO whose admin left | In preconditions | The Platform Admin chooses a new one with a reason | It works and is logged | Integration | Not run | |
-| TC-300 | Limited | US-074, RULE-021 | S | High | A sub admin with Support for 3 customers | In preconditions | They open Plans, and a 4th customer | Both are refused | Integration | Not run | |
-| TC-301 | Template per category | US-075, RULE-053, RULE-054 | F | High | A template for "Construction" | In preconditions | A new construction workspace is created | It gets a copy, and later changes of the admin do not change existing workspaces | Integration | Not run | |
-| TC-302 | New price | US-076, RULE-095 | F | High | Starter changes from 449 to 479 on 1 June | In preconditions | A new customer buys, and an existing one renews on 10 June | The new one pays 479. The existing one pays 449 until the first renewal at least 30 days after the email | Integration | Not run | |
-| TC-303 | Trial settings | US-076, RULE-097 | F | Medium | A trial of 7 days without credentials | In preconditions | The admin sets 10 days and opens credentials | New trials have 10 days with credentials, and running trials do not change | Integration | Not run | |
-| TC-304 | Payment type off | US-076, RULE-093 | F | Medium | Apple Pay is on | In preconditions | The admin switches it off | Customers do not see it | Integration | Not run | |
-| TC-305 | View | US-077, RULE-111 | F | High | A customer with a problem | In preconditions | The admin enters a reason and opens the workspace | Everything except secrets can be viewed, the visit is in the platform log, and no message goes to the customer | E2E | Not run | |
-| TC-306 | Change | US-077, RULE-111 | S | High | An open visit | In preconditions | The admin tries to change, delete or export without the screen | It is refused | Integration | Not run | |
-| TC-307 | Secrets | US-077, RULE-051, RULE-111 | S | High | A service with a password | In preconditions | The admin opens it | The password is hidden and there is no eye icon | Integration | Not run | |
-| TC-308 | Time and rights | US-077, RULE-111, RULE-021 | B | Medium | A visit of 60 minutes, and a sub admin without this customer | In preconditions | 61 minutes pass, and the sub admin tries to open it | The visit ends, and the sub admin is refused | Integration | Not run | |
+| TC-296 | Dashboard | US-073, RULE-084 | F | High | Active, trial and locked customers | In preconditions | The admin opens the dashboard | Customers, workspaces, users, subscriptions, monthly income, trials that end soon and failed payments are shown | E2E | Not run | |
+| TC-297 | Create | US-073, RULE-002, RULE-022 | F | Medium | The customer form | In preconditions | The admin saves name, category, and the admin's name, role, email and mobile number | The workspace exists, and its admin is invited | E2E | Not run | |
+| TC-298 | Correct a wrong type | US-073, RULE-004 | F | Medium | A customer who chose PMO, without workspaces or a paid plan | In preconditions | The admin changes it to Product based with a reason | It works. With a paid plan it is refused | Integration | Not run | |
+| TC-299 | Trial for one customer | US-073, RULE-097 | F | Medium | A trial on day 5 | In preconditions | The admin sets 14 days with a reason | It ends after 14 days, and other trials do not change | Integration | Not run | |
+| TC-300 | Replace an admin | US-073, RULE-016 | F | Medium | A workspace without a PMO whose admin left | In preconditions | The Platform Admin chooses a new one with a reason | It works and is logged | Integration | Not run | |
+| TC-301 | Limited | US-074, RULE-021 | S | High | A sub admin with Support for 3 customers | In preconditions | They open Plans, and a 4th customer | Both are refused | Integration | Not run | |
+| TC-302 | Template per category | US-075, RULE-053, RULE-054 | F | High | A template for "Construction" | In preconditions | A new construction workspace is created | It gets a copy, and later changes of the admin do not change existing workspaces | Integration | Not run | |
+| TC-303 | New price | US-076, RULE-095 | F | High | Starter changes from 449 to 479 on 1 June | In preconditions | A new customer buys, and an existing one renews on 10 June | The new one pays 479. The existing one pays 449 until the first renewal at least 30 days after the email | Integration | Not run | |
+| TC-304 | Trial settings | US-076, RULE-097 | F | Medium | A trial of 7 days without credentials | In preconditions | The admin sets 10 days and opens credentials | New trials have 10 days with credentials, and running trials do not change | Integration | Not run | |
+| TC-305 | Payment type off | US-076, RULE-093 | F | Medium | Apple Pay is on | In preconditions | The admin switches it off | Customers do not see it | Integration | Not run | |
+| TC-306 | View | US-077, RULE-111 | F | High | A customer with a problem | In preconditions | The admin enters a reason and opens the workspace | Everything except secrets can be viewed, the visit is in the platform log, and the customer is not informed | E2E | Not run | |
+| TC-307 | Change | US-077, RULE-111 | S | High | An open visit | In preconditions | The admin tries to change, delete or export without the screen | It is refused | Integration | Not run | |
+| TC-308 | Secrets | US-077, RULE-051, RULE-111 | S | High | A service with a password | In preconditions | The admin opens it | The password is hidden and there is no eye icon | Integration | Not run | |
+| TC-309 | Time and rights | US-077, RULE-111, RULE-021 | B | Medium | A visit of 60 minutes, and a sub admin without this customer | In preconditions | 61 minutes pass, and the sub admin tries to open it | The visit ends, and the sub admin is refused | Integration | Not run | |
 
 ## Epic E-13 — Public page, help, language and control
 
 | TC ID | Title | Story / Rule / EC | Type | Priority | Preconditions | Test data | Steps | Expected result | Automation | Status | Actual / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TC-309 | Send | US-078, RULE-115 | F | High | The landing page in Arabic | In preconditions | The visitor fills in all fields and agrees to the privacy notice | The request is New in the admin's list, and the visitor sees a confirmation | E2E | Not run | |
-| TC-310 | Without agreement | US-078, RULE-115 | N | Medium | A full form | In preconditions | The agreement is not ticked | It is not sent, and the reason is shown | Integration | Not run | |
-| TC-311 | Robot | US-078, EC-059 | E | Medium | A robot sends the form 100 times | In preconditions | The requests arrive | They are limited, and the same email is saved once | Integration | Not run | |
-| TC-312 | Invite | US-078, RULE-115 | F | Medium | A New request | In preconditions | The admin presses Invite | The invitation is filled in from the request, and it becomes Invited | E2E | Not run | |
-| TC-313 | Old requests | US-078, RULE-115 | B | Medium | A request without change for 12 months | In preconditions | The daily job runs | It is deleted | Integration | Not run | |
-| TC-314 | Ask support | US-079, RULE-103 | F | High | A user with a question | In preconditions | They send category, text and a file | The request has a number and state, and the answer arrives in the app and by email | E2E | Not run | |
-| TC-315 | Priority | US-079, RULE-084 | F | Medium | An Enterprise customer | In preconditions | They send a request | It is marked as priority in the support list | Integration | Not run | |
-| TC-316 | With a key | US-080, RULE-083 | F | High | A workspace with an AI key | In preconditions | The user asks how to add a partner | The answer links to the article, and "Contact support" is offered | E2E | Not run | |
-| TC-317 | Without a key | US-080, RULE-083 | F | Medium | A workspace without a key | In preconditions | The user opens help | A search in the articles is shown | Integration | Not run | |
-| TC-318 | Switch | US-081, RULE-109 | L | High | A user with English | In preconditions | They switch to Arabic | The whole layout is right to left, and screens, emails and exports are in Arabic | E2E | Not run | |
-| TC-319 | Mixed text | US-081, EC-031 | L | Medium | An Arabic sentence with an English name, a phone number and +12% | In preconditions | It is shown in both languages | Nothing is turned around, and the sign stays in front of the number | E2E | Not run | |
-| TC-320 | Hijri | US-081, RULE-071 | L | Medium | A user who switched on Hijri dates | In preconditions | A date is shown | The Hijri date is next to the Gregorian one, and the saved date does not change | Unit | Not run | |
-| TC-321 | Entry | US-082, RULE-110 | F | High | Sara deletes a task | In preconditions | The admin opens the log | Who, what, when, IP address, device and result are shown | Integration | Not run | |
-| TC-322 | Plans | US-082, RULE-110 | B | Medium | Starter, Business and Enterprise workspaces, 13 months old | In preconditions | Each admin opens the log | Starter sees an explanation, Business sees 12 months, and Enterprise sees everything | Integration | Not run | |
-| TC-323 | Nobody can change it | US-082, RULE-110 | S | High | A Workspace Admin and a Platform Admin | In preconditions | They try to change or delete an entry | It is refused | Integration | Not run | |
-| TC-324 | Answer in time | US-083, RULE-113 | B | High | A request from 1 March | In preconditions | 25 March comes without an answer | The responsible person gets a warning that the last day is 31 March | Integration | Not run | |
-| TC-325 | Delete | US-083, RULE-113 | F | Medium | A former user who asks for deletion | In preconditions | It is done | Their name shows as "Former user", and invoices and required logs are kept | Integration | Not run | |
-| TC-326 | Closed customer | US-083, RULE-087, RULE-112 | F | Medium | A customer whose 30 days ended | In preconditions | The job runs | Records, files and search data are deleted, backups follow their schedule, and a deletion record is kept | Integration | Not run | |
-| TC-327 | Location | US-083, RULE-112 | S | High | The production system | In preconditions | The storage places of data, files, backups and logs are checked | All are in Saudi Arabia | Manual | Not run | |
-| TC-328 | Breach | US-083, RULE-114 | B | Medium | A breach found on 1 March at 09:00 that could cause harm | In preconditions | It is recorded | A countdown to 4 March at 09:00 starts, and the steps are shown | Manual | Not run | |
+| TC-310 | Send | US-078, RULE-115 | F | High | The landing page in Arabic | In preconditions | The visitor fills in all fields and agrees to the privacy notice | The request is New in the admin's list, and the visitor sees a confirmation | E2E | Not run | |
+| TC-311 | Without agreement | US-078, RULE-115 | N | Medium | A full form | In preconditions | The agreement is not ticked | It is not sent, and the reason is shown | Integration | Not run | |
+| TC-312 | Robot | US-078, EC-059 | E | Medium | A robot sends the form 100 times | In preconditions | The requests arrive | They are limited, and the same email is saved once | Integration | Not run | |
+| TC-313 | Invite | US-078, RULE-115 | F | Medium | A New request | In preconditions | The admin presses Invite | The invitation is filled in from the request, and it becomes Invited | E2E | Not run | |
+| TC-314 | Old requests | US-078, RULE-115 | B | Medium | A request without change for 12 months | In preconditions | The daily job runs | It is deleted | Integration | Not run | |
+| TC-315 | Ask support | US-079, RULE-103 | F | High | A user with a question | In preconditions | They send category, text and a file | The request has a number and state, and the answer arrives in the app and by email | E2E | Not run | |
+| TC-316 | Priority | US-079, RULE-084 | F | Medium | An Enterprise customer | In preconditions | They send a request | It is marked as priority in the support list | Integration | Not run | |
+| TC-317 | With a key | US-080, RULE-083 | F | High | A workspace with an AI key | In preconditions | The user asks how to add a partner | The answer links to the article, and "Contact support" is offered | E2E | Not run | |
+| TC-318 | Without a key | US-080, RULE-083 | F | Medium | A workspace without a key | In preconditions | The user opens help | A search in the articles is shown | Integration | Not run | |
+| TC-319 | Switch | US-081, RULE-109 | L | High | A user with English | In preconditions | They switch to Arabic | The whole layout is right to left, and screens, emails and exports are in Arabic | E2E | Not run | |
+| TC-320 | Mixed text | US-081, EC-031 | L | Medium | An Arabic sentence with an English name, a phone number and +12% | In preconditions | It is shown in both languages | Nothing is turned around, and the sign stays in front of the number | E2E | Not run | |
+| TC-321 | Hijri | US-081, RULE-071 | L | Medium | A user who switched on Hijri dates | In preconditions | A date is shown | The Hijri date is next to the Gregorian one, and the saved date does not change | Unit | Not run | |
+| TC-322 | Entry | US-082, RULE-110 | F | High | Sara deletes a task | In preconditions | The admin opens the log | Who, what, when, IP address, device and result are shown | Integration | Not run | |
+| TC-323 | Plans | US-082, RULE-110 | B | Medium | Starter, Business and Enterprise workspaces, 13 months old | In preconditions | Each admin opens the log | Starter sees an explanation, Business sees 12 months, and Enterprise sees everything | Integration | Not run | |
+| TC-324 | Nobody can change it | US-082, RULE-110 | S | High | A Workspace Admin and a Platform Admin | In preconditions | They try to change or delete an entry | It is refused | Integration | Not run | |
+| TC-325 | Answer in time | US-083, RULE-113 | B | High | A request from 1 March | In preconditions | 25 March comes without an answer | The responsible person gets a warning that the last day is 31 March | Integration | Not run | |
+| TC-326 | Delete | US-083, RULE-113 | F | Medium | A former user who asks for deletion | In preconditions | It is done | Their name shows as "Former user", and invoices and required logs are kept | Integration | Not run | |
+| TC-327 | Closed customer | US-083, RULE-087, RULE-112 | F | Medium | A customer whose 30 days ended | In preconditions | The job runs | Records, files and search data are deleted, backups follow their schedule, and a deletion record is kept | Integration | Not run | |
+| TC-328 | Location | US-083, RULE-112 | S | High | The production system | In preconditions | The storage places of data, files, backups and logs are checked | All are in Saudi Arabia | Manual | Not run | |
+| TC-329 | Breach | US-083, RULE-114 | B | Medium | A breach found on 1 March at 09:00 that could cause harm | In preconditions | It is recorded | A countdown to 4 March at 09:00 starts, and the steps are shown | Manual | Not run | |
 
 ## Non-functional requirements
 
 | TC ID | Title | Story / Rule / EC | Type | Priority | Preconditions | Test data | Steps | Expected result | Automation | Status | Actual / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TC-329 | Page requests under load | NFR-001 | P | High | Test data of NFR-003, 200 users at the same time for 15 minutes | – | 1. Run the check 2. Save the result | 95% of page data requests answer in under 500 ms | Manual | Not run | |
-| TC-330 | Speed on a phone | NFR-002 | P | High | Middle-range phone profile with 4G, dashboard, partner product and board, Arabic and English | – | 1. Run the check 2. Save the result | Main content in 2.5 s or less, click reaction 200 ms or less | E2E | Not run | |
-| TC-331 | Large workspace | NFR-003 | P | High | 200 partner products, 20,000 tasks, 50,000 files. PMO with 100 workspaces | – | 1. Run the check 2. Save the result | Lists, search, board and PMO page stay within NFR-001 | Manual | Not run | |
-| TC-332 | Growth | NFR-004 | P | High | Test from 10 to 500 workspaces by adding resources only | – | 1. Run the check 2. Save the result | NFR-001 is still met, and the cost per workspace is reported | Manual | Not run | |
-| TC-333 | Availability | NFR-005 | P | High | One month on the test site with monitoring | – | 1. Run the check 2. Save the result | 99.5% or more, without planned maintenance | Manual | Not run | |
-| TC-334 | Security level | NFR-006 | S | High | OWASP ASVS level 2 checklist, and an external penetration test | – | 1. Run the check 2. Save the result | No open critical or high finding | Manual | Not run | |
-| TC-335 | Separation of customers | NFR-007 | S | High | Users of workspaces A and B, for every data type: read, change, delete, search, export, file link | – | 1. Run the check 2. Save the result | A gets nothing of B. The database refuses too when the first check is switched off in the test | Integration | Not run | |
-| TC-336 | Encryption | NFR-008 | S | High | Traffic, database, files, backups, secrets and AI keys | – | 1. Run the check 2. Save the result | TLS 1.2 or newer. Everything stored is encrypted, and secrets have their own key | Manual | Not run | |
-| TC-337 | Logs are clean | NFR-009 | S | High | A day of test use with known test passwords and AI questions | – | 1. Run the check 2. Save the result | None of them is found in the logs | Integration | Not run | |
-| TC-338 | Restore | NFR-010 | E | High | A backup, and a broken test database | – | 1. Run the check 2. Save the result | At most 1 hour of data lost, and working within 4 hours | Manual | Not run | |
-| TC-339 | Accessibility | NFR-011 | A | High | All main pages, keyboard only, screen reader, 200% zoom, glass surfaces, both languages | – | 1. Run the check 2. Save the result | WCAG 2.2 AA. Text on glass has a contrast of at least 4.5:1, large text 3:1 | E2E | Not run | |
-| TC-340 | Languages | NFR-012 | L | High | All texts and pages | – | 1. Run the check 2. Save the result | 100% in both languages, and nothing is cut or turned around | Integration | Not run | |
-| TC-341 | Devices | NFR-013 | F | High | Chrome, Edge, Safari, Firefox (last two versions), and widths of 320, 768 and 1440 px | – | 1. Run the check 2. Save the result | Main tasks can be finished, without sideways scrolling of the page | E2E | Not run | |
-| TC-342 | Messages | NFR-014 | E | High | 1,000 notifications, with a failure of the email service for 10 minutes | – | 1. Run the check 2. Save the result | 99% leave within 2 minutes in normal work. After the failure all are sent once | Integration | Not run | |
-| TC-343 | Alerts | NFR-015 | E | High | Outage, payment connection failure and 2% errors are caused on the test site | – | 1. Run the check 2. Save the result | The team gets an alert within 5 minutes each time | Manual | Not run | |
-| TC-344 | Log is complete | NFR-016 | S | High | One change, login, export and secret view of every type | – | 1. Run the check 2. Save the result | Each one is in the audit log | Integration | Not run | |
-| TC-345 | Replaceable parts | NFR-017 | F | High | A test provider for payment, email, AI and storage | – | 1. Run the check 2. Save the result | The same rules and tests pass with it | Integration | Not run | |
-| TC-346 | Motion | NFR-018 | A | High | Main pages on a middle-range laptop, with normal and reduced motion | – | 1. Run the check 2. Save the result | 60 frames a second, 0.5 s or less, and no movement with reduced motion | Manual | Not run | |
+| TC-330 | Page requests under load | NFR-001 | P | High | Test data of NFR-003, 200 users at the same time for 15 minutes | – | 1. Run the check 2. Save the result | 95% of page data requests answer in under 500 ms | Manual | Not run | |
+| TC-331 | Speed on a phone | NFR-002 | P | High | Middle-range phone profile with 4G, dashboard, partner product and board, Arabic and English | – | 1. Run the check 2. Save the result | Main content in 2.5 s or less, click reaction 200 ms or less | E2E | Not run | |
+| TC-332 | Large workspace | NFR-003 | P | High | 200 partner products, 20,000 tasks, 50,000 files. PMO with 100 workspaces | – | 1. Run the check 2. Save the result | Lists, search, board and PMO page stay within NFR-001 | Manual | Not run | |
+| TC-333 | Growth | NFR-004 | P | High | Test from 10 to 500 workspaces by adding resources only | – | 1. Run the check 2. Save the result | NFR-001 is still met, and the cost per workspace is reported | Manual | Not run | |
+| TC-334 | Availability | NFR-005 | P | High | One month on the test site with monitoring | – | 1. Run the check 2. Save the result | 99.5% or more, without planned maintenance | Manual | Not run | |
+| TC-335 | Security level | NFR-006 | S | High | OWASP ASVS level 2 checklist, and an external penetration test | – | 1. Run the check 2. Save the result | No open critical or high finding | Manual | Not run | |
+| TC-336 | Separation of customers | NFR-007 | S | High | Users of workspaces A and B, for every data type: read, change, delete, search, export, file link | – | 1. Run the check 2. Save the result | A gets nothing of B. The database refuses too when the first check is switched off in the test | Integration | Not run | |
+| TC-337 | Encryption | NFR-008 | S | High | Traffic, database, files, backups, secrets and AI keys | – | 1. Run the check 2. Save the result | TLS 1.2 or newer. Everything stored is encrypted, and secrets have their own key | Manual | Not run | |
+| TC-338 | Logs are clean | NFR-009 | S | High | A day of test use with known test passwords and AI questions | – | 1. Run the check 2. Save the result | None of them is found in the logs | Integration | Not run | |
+| TC-339 | Restore | NFR-010 | E | High | A backup, and a broken test database | – | 1. Run the check 2. Save the result | At most 1 hour of data lost, and working within 4 hours | Manual | Not run | |
+| TC-340 | Accessibility | NFR-011 | A | High | All main pages, keyboard only, screen reader, 200% zoom, glass surfaces, both languages | – | 1. Run the check 2. Save the result | WCAG 2.2 AA. Text on glass has a contrast of at least 4.5:1, large text 3:1 | E2E | Not run | |
+| TC-341 | Languages | NFR-012 | L | High | All texts and pages | – | 1. Run the check 2. Save the result | 100% in both languages, and nothing is cut or turned around | Integration | Not run | |
+| TC-342 | Devices | NFR-013 | F | High | Chrome, Edge, Safari, Firefox (last two versions), and widths of 320, 768 and 1440 px | – | 1. Run the check 2. Save the result | Main tasks can be finished, without sideways scrolling of the page | E2E | Not run | |
+| TC-343 | Messages | NFR-014 | E | High | 1,000 notifications, with a failure of the email service for 10 minutes | – | 1. Run the check 2. Save the result | 99% leave within 2 minutes in normal work. After the failure all are sent once | Integration | Not run | |
+| TC-344 | Alerts | NFR-015 | E | High | Outage, payment connection failure and 2% errors are caused on the test site | – | 1. Run the check 2. Save the result | The team gets an alert within 5 minutes each time | Manual | Not run | |
+| TC-345 | Log is complete | NFR-016 | S | High | One change, login, export and secret view of every type | – | 1. Run the check 2. Save the result | Each one is in the audit log | Integration | Not run | |
+| TC-346 | Replaceable parts | NFR-017 | F | High | A test provider for payment, email, AI and storage | – | 1. Run the check 2. Save the result | The same rules and tests pass with it | Integration | Not run | |
+| TC-347 | Motion | NFR-018 | A | High | Main pages on a middle-range laptop, with normal and reduced motion | – | 1. Run the check 2. Save the result | 60 frames a second, 0.5 s or less, and no movement with reduced motion | Manual | Not run | |

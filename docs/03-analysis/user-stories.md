@@ -2322,44 +2322,49 @@ Scenario: Second trial (RULE-096, EC-052) [TC-285]
 Scenario: No grace period (RULE-087) [TC-286]
   Given a plan that ends on 31 March at 23:59
   When 1 April 00:00 comes without payment
-  Then all users are locked out, and the admin sees only the page to pay
+  Then all features close at that moment, and the admin can open only the plan page
 
-Scenario: Warnings (RULE-087) [TC-287]
+Scenario: Log in while locked (RULE-087) [TC-287]
+  Given a locked workspace without a PMO
+  When a member logs in, and then asks the server for a task without the screen
+  Then the login works, a page says that the workspace waits for its admin to subscribe, and the server refuses the task
+
+Scenario: Warnings (RULE-087) [TC-288]
   Given the same plan
   When 24, 28 and 30 March come
   Then an email is sent each time
 
-Scenario: Pay on day 12 (RULE-087) [TC-288]
+Scenario: Pay on day 12 (RULE-087) [TC-289]
   Given a locked workspace on day 12
   When the admin pays
   Then everything opens at once, and the new period starts today
 
-Scenario: Day 30 and after (RULE-087) [TC-289]
+Scenario: Day 30 and after (RULE-087) [TC-290]
   Given a workspace locked on 1 April
   When 30 April and 1 May come
   Then the data is still there on 30 April, and is deleted on 1 May
 
-Scenario: Pay in the last minute (EC-063) [TC-290]
+Scenario: Pay in the last minute (EC-063) [TC-291]
   Given deletion is being prepared
   When the payment arrives
   Then nothing is deleted and the workspace opens
 
-Scenario: Card fails on renewal (EC-061) [TC-291]
+Scenario: Card fails on renewal (EC-061) [TC-292]
   Given a renewal tomorrow
   When the card fails 24 hours before the end
   Then the admin is told at once, and another card before the end avoids the lock
 
-Scenario: Work in progress (EC-053) [TC-292]
+Scenario: Work in progress (EC-053) [TC-293]
   Given a user is writing when the plan ends
   When they press Save
   Then it is refused, and the text stays on screen to copy
 
-Scenario: PMO is locked (RULE-088) [TC-293]
+Scenario: PMO is locked (RULE-088) [TC-294]
   Given a PMO with 3 workspaces does not pay
   When its plan ends
-  Then the PMO page and the 3 workspaces are locked, and each admin can export or buy an own plan
+  Then the PMO Admin can open only the plan page, users of the 3 workspaces can log in but no feature works, and each Workspace Admin can export or buy an own plan
 
-Scenario: PMO pays late (RULE-088) [TC-294]
+Scenario: PMO pays late (RULE-088) [TC-295]
   Given one of the 3 bought an own plan on day 5
   When the PMO pays on day 10
   Then the other 2 open again, and the first stays without a PMO
@@ -2378,27 +2383,27 @@ Scenario: PMO pays late (RULE-088) [TC-294]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Dashboard (RULE-084) [TC-295]
+Scenario: Dashboard (RULE-084) [TC-296]
   Given active, trial and locked customers
   When the admin opens the dashboard
   Then customers, workspaces, users, subscriptions, monthly income, trials that end soon and failed payments are shown
 
-Scenario: Create (RULE-002, RULE-022) [TC-296]
+Scenario: Create (RULE-002, RULE-022) [TC-297]
   Given the customer form
   When the admin saves name, category, and the admin's name, role, email and mobile number
   Then the workspace exists, and its admin is invited
 
-Scenario: Correct a wrong type (RULE-004) [TC-297]
+Scenario: Correct a wrong type (RULE-004) [TC-298]
   Given a customer who chose PMO, without workspaces or a paid plan
   When the admin changes it to Product based with a reason
   Then it works. With a paid plan it is refused
 
-Scenario: Trial for one customer (RULE-097) [TC-298]
+Scenario: Trial for one customer (RULE-097) [TC-299]
   Given a trial on day 5
   When the admin sets 14 days with a reason
   Then it ends after 14 days, and other trials do not change
 
-Scenario: Replace an admin (RULE-016) [TC-299]
+Scenario: Replace an admin (RULE-016) [TC-300]
   Given a workspace without a PMO whose admin left
   When the Platform Admin chooses a new one with a reason
   Then it works and is logged
@@ -2415,7 +2420,7 @@ Scenario: Replace an admin (RULE-016) [TC-299]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Limited (RULE-021) [TC-300]
+Scenario: Limited (RULE-021) [TC-301]
   Given a sub admin with Support for 3 customers
   When they open Plans, and a 4th customer
   Then both are refused
@@ -2432,7 +2437,7 @@ Scenario: Limited (RULE-021) [TC-300]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Template per category (RULE-053, RULE-054) [TC-301]
+Scenario: Template per category (RULE-053, RULE-054) [TC-302]
   Given a template for "Construction"
   When a new construction workspace is created
   Then it gets a copy, and later changes of the admin do not change existing workspaces
@@ -2449,17 +2454,17 @@ Scenario: Template per category (RULE-053, RULE-054) [TC-301]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: New price (RULE-095) [TC-302]
+Scenario: New price (RULE-095) [TC-303]
   Given Starter changes from 449 to 479 on 1 June
   When a new customer buys, and an existing one renews on 10 June
   Then the new one pays 479. The existing one pays 449 until the first renewal at least 30 days after the email
 
-Scenario: Trial settings (RULE-097) [TC-303]
+Scenario: Trial settings (RULE-097) [TC-304]
   Given a trial of 7 days without credentials
   When the admin sets 10 days and opens credentials
   Then new trials have 10 days with credentials, and running trials do not change
 
-Scenario: Payment type off (RULE-093) [TC-304]
+Scenario: Payment type off (RULE-093) [TC-305]
   Given Apple Pay is on
   When the admin switches it off
   Then customers do not see it
@@ -2476,22 +2481,22 @@ Scenario: Payment type off (RULE-093) [TC-304]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: View (RULE-111) [TC-305]
+Scenario: View (RULE-111) [TC-306]
   Given a customer with a problem
   When the admin enters a reason and opens the workspace
-  Then everything except secrets can be viewed, the visit is in the platform log, and no message goes to the customer
+  Then everything except secrets can be viewed, the visit is in the platform log, and the customer is not informed
 
-Scenario: Change (RULE-111) [TC-306]
+Scenario: Change (RULE-111) [TC-307]
   Given an open visit
   When the admin tries to change, delete or export without the screen
   Then it is refused
 
-Scenario: Secrets (RULE-051, RULE-111) [TC-307]
+Scenario: Secrets (RULE-051, RULE-111) [TC-308]
   Given a service with a password
   When the admin opens it
   Then the password is hidden and there is no eye icon
 
-Scenario: Time and rights (RULE-111, RULE-021) [TC-308]
+Scenario: Time and rights (RULE-111, RULE-021) [TC-309]
   Given a visit of 60 minutes, and a sub admin without this customer
   When 61 minutes pass, and the sub admin tries to open it
   Then the visit ends, and the sub admin is refused
@@ -2510,27 +2515,27 @@ Scenario: Time and rights (RULE-111, RULE-021) [TC-308]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Send (RULE-115) [TC-309]
+Scenario: Send (RULE-115) [TC-310]
   Given the landing page in Arabic
   When the visitor fills in all fields and agrees to the privacy notice
   Then the request is New in the admin's list, and the visitor sees a confirmation
 
-Scenario: Without agreement (RULE-115) [TC-310]
+Scenario: Without agreement (RULE-115) [TC-311]
   Given a full form
   When the agreement is not ticked
   Then it is not sent, and the reason is shown
 
-Scenario: Robot (EC-059) [TC-311]
+Scenario: Robot (EC-059) [TC-312]
   Given a robot sends the form 100 times
   When the requests arrive
   Then they are limited, and the same email is saved once
 
-Scenario: Invite (RULE-115) [TC-312]
+Scenario: Invite (RULE-115) [TC-313]
   Given a New request
   When the admin presses Invite
   Then the invitation is filled in from the request, and it becomes Invited
 
-Scenario: Old requests (RULE-115) [TC-313]
+Scenario: Old requests (RULE-115) [TC-314]
   Given a request without change for 12 months
   When the daily job runs
   Then it is deleted
@@ -2547,12 +2552,12 @@ Scenario: Old requests (RULE-115) [TC-313]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Ask support (RULE-103) [TC-314]
+Scenario: Ask support (RULE-103) [TC-315]
   Given a user with a question
   When they send category, text and a file
   Then the request has a number and state, and the answer arrives in the app and by email
 
-Scenario: Priority (RULE-084) [TC-315]
+Scenario: Priority (RULE-084) [TC-316]
   Given an Enterprise customer
   When they send a request
   Then it is marked as priority in the support list
@@ -2569,12 +2574,12 @@ Scenario: Priority (RULE-084) [TC-315]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: With a key (RULE-083) [TC-316]
+Scenario: With a key (RULE-083) [TC-317]
   Given a workspace with an AI key
   When the user asks how to add a partner
   Then the answer links to the article, and "Contact support" is offered
 
-Scenario: Without a key (RULE-083) [TC-317]
+Scenario: Without a key (RULE-083) [TC-318]
   Given a workspace without a key
   When the user opens help
   Then a search in the articles is shown
@@ -2591,17 +2596,17 @@ Scenario: Without a key (RULE-083) [TC-317]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Switch (RULE-109) [TC-318]
+Scenario: Switch (RULE-109) [TC-319]
   Given a user with English
   When they switch to Arabic
   Then the whole layout is right to left, and screens, emails and exports are in Arabic
 
-Scenario: Mixed text (EC-031) [TC-319]
+Scenario: Mixed text (EC-031) [TC-320]
   Given an Arabic sentence with an English name, a phone number and +12%
   When it is shown in both languages
   Then nothing is turned around, and the sign stays in front of the number
 
-Scenario: Hijri (RULE-071) [TC-320]
+Scenario: Hijri (RULE-071) [TC-321]
   Given a user who switched on Hijri dates
   When a date is shown
   Then the Hijri date is next to the Gregorian one, and the saved date does not change
@@ -2618,17 +2623,17 @@ Scenario: Hijri (RULE-071) [TC-320]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Entry (RULE-110) [TC-321]
+Scenario: Entry (RULE-110) [TC-322]
   Given Sara deletes a task
   When the admin opens the log
   Then who, what, when, IP address, device and result are shown
 
-Scenario: Plans (RULE-110) [TC-322]
+Scenario: Plans (RULE-110) [TC-323]
   Given Starter, Business and Enterprise workspaces, 13 months old
   When each admin opens the log
   Then Starter sees an explanation, Business sees 12 months, and Enterprise sees everything
 
-Scenario: Nobody can change it (RULE-110) [TC-323]
+Scenario: Nobody can change it (RULE-110) [TC-324]
   Given a Workspace Admin and a Platform Admin
   When they try to change or delete an entry
   Then it is refused
@@ -2645,27 +2650,27 @@ Scenario: Nobody can change it (RULE-110) [TC-323]
 
 **Acceptance criteria**
 ```gherkin
-Scenario: Answer in time (RULE-113) [TC-324]
+Scenario: Answer in time (RULE-113) [TC-325]
   Given a request from 1 March
   When 25 March comes without an answer
   Then the responsible person gets a warning that the last day is 31 March
 
-Scenario: Delete (RULE-113) [TC-325]
+Scenario: Delete (RULE-113) [TC-326]
   Given a former user who asks for deletion
   When it is done
   Then their name shows as "Former user", and invoices and required logs are kept
 
-Scenario: Closed customer (RULE-087, RULE-112) [TC-326]
+Scenario: Closed customer (RULE-087, RULE-112) [TC-327]
   Given a customer whose 30 days ended
   When the job runs
   Then records, files and search data are deleted, backups follow their schedule, and a deletion record is kept
 
-Scenario: Location (RULE-112) [TC-327]
+Scenario: Location (RULE-112) [TC-328]
   Given the production system
   When the storage places of data, files, backups and logs are checked
   Then all are in Saudi Arabia
 
-Scenario: Breach (RULE-114) [TC-328]
+Scenario: Breach (RULE-114) [TC-329]
   Given a breach found on 1 March at 09:00 that could cause harm
   When it is recorded
   Then a countdown to 4 March at 09:00 starts, and the steps are shown

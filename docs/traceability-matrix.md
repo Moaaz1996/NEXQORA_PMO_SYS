@@ -117,54 +117,54 @@ API, ADR and code are filled in phases 04 and 05, test status in phase 08.
 | BR-020 | FR-108 | RULE-091, RULE-092, RULE-093 | UC-025 | US-068 | | | | TC-267, TC-268, TC-269, TC-270, TC-271, TC-272 | Not run | | CR-001 |
 | BR-020 | FR-109 | RULE-094, EC-020 | UC-025 | US-067 | | | | TC-263, TC-264, TC-265, TC-266 | Not run | | CR-001 |
 | BR-021 | FR-110 | RULE-099, RULE-100, EC-051 | UC-025 | US-070 | | | | TC-277, TC-278, TC-279, TC-280 | Not run | | CR-001 |
-| BR-020 | FR-111 | RULE-087, RULE-088, EC-053, EC-061, EC-063 | UC-026 | US-072 | | | | TC-286, TC-287, TC-288, TC-289, TC-290, TC-291, TC-292, TC-293, TC-294 | Not run | | CR-001 |
+| BR-020 | FR-111 | RULE-087, RULE-088, EC-053, EC-061, EC-063 | UC-026 | US-072 | | | | TC-286, TC-287, TC-288, TC-289, TC-290, TC-291, TC-292, TC-293, TC-294, TC-295 | Not run | | CR-001 |
 | BR-020 | FR-112 | RULE-085, RULE-086, EC-016, EC-017, EC-018, EC-019 | UC-007 | US-017 | | | | TC-073, TC-074, TC-075, TC-076, TC-077, TC-078, TC-079, TC-080 | Not run | | CR-001 |
-| BR-022 | FR-113 | – | UC-027 | US-073 | | | | TC-295, TC-296, TC-297, TC-298, TC-299 | Not run | | CR-001 |
-| BR-022 | FR-114 | RULE-002, RULE-034 | UC-027 | US-073 | | | | TC-295, TC-296, TC-297, TC-298, TC-299 | Not run | | CR-001 |
-| BR-022 | FR-115 | RULE-021 | UC-027 | US-074 | | | | TC-300 | Not run | | CR-001 |
-| BR-011, BR-022 | FR-116 | RULE-053, RULE-054 | UC-027 | US-075 | | | | TC-301 | Not run | | CR-001 |
-| BR-022 | FR-117 | RULE-095, RULE-097 | UC-027 | US-076 | | | | TC-302, TC-303, TC-304 | Not run | | CR-001 |
-| BR-001, BR-022 | FR-118 | RULE-111 | UC-027 | US-077 | | | | TC-305, TC-306, TC-307, TC-308 | Not run | | CR-001 |
-| BR-022 | FR-119 | RULE-004, RULE-016, RULE-097 | UC-027 | US-073 | | | | TC-295, TC-296, TC-297, TC-298, TC-299 | Not run | | CR-001 |
-| BR-023, BR-025 | FR-120 | EC-059 | UC-028 | US-078 | | | | TC-309, TC-310, TC-311, TC-312, TC-313 | Not run | | CR-001 |
-| BR-023 | FR-121 | RULE-115, EC-059 | UC-028 | US-078 | | | | TC-309, TC-310, TC-311, TC-312, TC-313 | Not run | | CR-001 |
-| BR-024 | FR-122 | – | UC-029 | US-079 | | | | TC-314, TC-315 | Not run | | CR-001 |
-| BR-024, BR-022 | FR-123 | – | UC-029 | US-079 | | | | TC-314, TC-315 | Not run | | CR-001 |
-| BR-024 | FR-124 | RULE-083 | UC-029 | US-080 | | | | TC-316, TC-317 | Not run | | CR-001 |
-| BR-025 | FR-125 | EC-031 | UC-031 | US-081 | | | | TC-318, TC-319, TC-320 | Not run | | CR-001 |
-| BR-025 | FR-126 | EC-031 | UC-031 | US-081 | | | | TC-318, TC-319, TC-320 | Not run | | CR-001 |
-| BR-025 | FR-127 | EC-031 | UC-031 | US-081 | | | | TC-318, TC-319, TC-320 | Not run | | CR-001 |
-| BR-026 | FR-128 | RULE-110 | UC-030 | US-082 | | | | TC-321, TC-322, TC-323 | Not run | | CR-001 |
-| BR-027 | FR-129 | RULE-113 | UC-030 | US-083 | | | | TC-324, TC-325, TC-326, TC-327, TC-328 | Not run | | CR-001 |
-| BR-027 | FR-130 | RULE-087, RULE-112, RULE-113 | UC-030 | US-083 | | | | TC-324, TC-325, TC-326, TC-327, TC-328 | Not run | | CR-001 |
-| BR-027 | FR-131 | RULE-114 | UC-030 | US-083 | | | | TC-324, TC-325, TC-326, TC-327, TC-328 | Not run | | CR-001 |
-| BR-012 | NFR-001 | – | – | All | | | | TC-329 | Not run | | |
-| BR-025 | NFR-002 | – | – | All | | | | TC-330 | Not run | | |
-| BR-006, BR-012 | NFR-003 | – | – | All | | | | TC-331 | Not run | | |
-| BR-001 | NFR-004 | – | – | All | | | | TC-332 | Not run | | |
-| BR-012 | NFR-005 | – | – | All | | | | TC-333 | Not run | | |
-| BR-003, BR-010 | NFR-006 | – | – | All | | | | TC-334 | Not run | | |
-| BR-001 | NFR-007 | – | – | All | | | | TC-335 | Not run | | |
-| BR-010, BR-027 | NFR-008 | – | – | All | | | | TC-336 | Not run | | |
-| BR-010, BR-027 | NFR-009 | – | – | All | | | | TC-337 | Not run | | |
-| BR-027 | NFR-010 | – | – | All | | | | TC-338 | Not run | | |
-| BR-025 | NFR-011 | – | – | All | | | | TC-339 | Not run | | |
-| BR-025 | NFR-012 | – | – | All | | | | TC-340 | Not run | | |
-| BR-025 | NFR-013 | – | – | All | | | | TC-341 | Not run | | |
-| BR-018 | NFR-014 | – | – | All | | | | TC-342 | Not run | | |
-| BR-022 | NFR-015 | – | – | All | | | | TC-343 | Not run | | |
-| BR-026 | NFR-016 | – | – | All | | | | TC-344 | Not run | | |
-| BR-020, BR-019 | NFR-017 | – | – | All | | | | TC-345 | Not run | | |
-| BR-025 | NFR-018 | – | – | All | | | | TC-346 | Not run | | |
+| BR-022 | FR-113 | – | UC-027 | US-073 | | | | TC-296, TC-297, TC-298, TC-299, TC-300 | Not run | | CR-001 |
+| BR-022 | FR-114 | RULE-002, RULE-034 | UC-027 | US-073 | | | | TC-296, TC-297, TC-298, TC-299, TC-300 | Not run | | CR-001 |
+| BR-022 | FR-115 | RULE-021 | UC-027 | US-074 | | | | TC-301 | Not run | | CR-001 |
+| BR-011, BR-022 | FR-116 | RULE-053, RULE-054 | UC-027 | US-075 | | | | TC-302 | Not run | | CR-001 |
+| BR-022 | FR-117 | RULE-095, RULE-097 | UC-027 | US-076 | | | | TC-303, TC-304, TC-305 | Not run | | CR-001 |
+| BR-001, BR-022 | FR-118 | RULE-111 | UC-027 | US-077 | | | | TC-306, TC-307, TC-308, TC-309 | Not run | | CR-001 |
+| BR-022 | FR-119 | RULE-004, RULE-016, RULE-097 | UC-027 | US-073 | | | | TC-296, TC-297, TC-298, TC-299, TC-300 | Not run | | CR-001 |
+| BR-023, BR-025 | FR-120 | EC-059 | UC-028 | US-078 | | | | TC-310, TC-311, TC-312, TC-313, TC-314 | Not run | | CR-001 |
+| BR-023 | FR-121 | RULE-115, EC-059 | UC-028 | US-078 | | | | TC-310, TC-311, TC-312, TC-313, TC-314 | Not run | | CR-001 |
+| BR-024 | FR-122 | – | UC-029 | US-079 | | | | TC-315, TC-316 | Not run | | CR-001 |
+| BR-024, BR-022 | FR-123 | – | UC-029 | US-079 | | | | TC-315, TC-316 | Not run | | CR-001 |
+| BR-024 | FR-124 | RULE-083 | UC-029 | US-080 | | | | TC-317, TC-318 | Not run | | CR-001 |
+| BR-025 | FR-125 | EC-031 | UC-031 | US-081 | | | | TC-319, TC-320, TC-321 | Not run | | CR-001 |
+| BR-025 | FR-126 | EC-031 | UC-031 | US-081 | | | | TC-319, TC-320, TC-321 | Not run | | CR-001 |
+| BR-025 | FR-127 | EC-031 | UC-031 | US-081 | | | | TC-319, TC-320, TC-321 | Not run | | CR-001 |
+| BR-026 | FR-128 | RULE-110 | UC-030 | US-082 | | | | TC-322, TC-323, TC-324 | Not run | | CR-001 |
+| BR-027 | FR-129 | RULE-113 | UC-030 | US-083 | | | | TC-325, TC-326, TC-327, TC-328, TC-329 | Not run | | CR-001 |
+| BR-027 | FR-130 | RULE-087, RULE-112, RULE-113 | UC-030 | US-083 | | | | TC-325, TC-326, TC-327, TC-328, TC-329 | Not run | | CR-001 |
+| BR-027 | FR-131 | RULE-114 | UC-030 | US-083 | | | | TC-325, TC-326, TC-327, TC-328, TC-329 | Not run | | CR-001 |
+| BR-012 | NFR-001 | – | – | All | | | | TC-330 | Not run | | |
+| BR-025 | NFR-002 | – | – | All | | | | TC-331 | Not run | | |
+| BR-006, BR-012 | NFR-003 | – | – | All | | | | TC-332 | Not run | | |
+| BR-001 | NFR-004 | – | – | All | | | | TC-333 | Not run | | |
+| BR-012 | NFR-005 | – | – | All | | | | TC-334 | Not run | | |
+| BR-003, BR-010 | NFR-006 | – | – | All | | | | TC-335 | Not run | | |
+| BR-001 | NFR-007 | – | – | All | | | | TC-336 | Not run | | |
+| BR-010, BR-027 | NFR-008 | – | – | All | | | | TC-337 | Not run | | |
+| BR-010, BR-027 | NFR-009 | – | – | All | | | | TC-338 | Not run | | |
+| BR-027 | NFR-010 | – | – | All | | | | TC-339 | Not run | | |
+| BR-025 | NFR-011 | – | – | All | | | | TC-340 | Not run | | |
+| BR-025 | NFR-012 | – | – | All | | | | TC-341 | Not run | | |
+| BR-025 | NFR-013 | – | – | All | | | | TC-342 | Not run | | |
+| BR-018 | NFR-014 | – | – | All | | | | TC-343 | Not run | | |
+| BR-022 | NFR-015 | – | – | All | | | | TC-344 | Not run | | |
+| BR-026 | NFR-016 | – | – | All | | | | TC-345 | Not run | | |
+| BR-020, BR-019 | NFR-017 | – | – | All | | | | TC-346 | Not run | | |
+| BR-025 | NFR-018 | – | – | All | | | | TC-347 | Not run | | |
 
 ## 2. Rules and edge cases
 
 | RULE / EC | TC |
 |---|---|
 | RULE-001 | TC-009, TC-010 |
-| RULE-002 | TC-008, TC-032, TC-046, TC-096, TC-296 |
+| RULE-002 | TC-008, TC-032, TC-046, TC-096, TC-297 |
 | RULE-003 | TC-012, TC-013, TC-014, TC-015 |
-| RULE-004 | TC-016, TC-297 |
+| RULE-004 | TC-016, TC-298 |
 | RULE-005 | TC-004, TC-005, TC-006 |
 | RULE-006 | TC-001, TC-002, TC-028 |
 | RULE-007 | TC-017, TC-018, TC-019 |
@@ -176,13 +176,13 @@ API, ADR and code are filled in phases 04 and 05, test status in phase 08.
 | RULE-013 | TC-040, TC-266 |
 | RULE-014 | TC-041, TC-042, TC-108, TC-112, TC-175, TC-177, TC-211 |
 | RULE-015 | TC-049, TC-050 |
-| RULE-016 | TC-051, TC-052, TC-299 |
+| RULE-016 | TC-051, TC-052, TC-300 |
 | RULE-017 | TC-046, TC-047, TC-048 |
 | RULE-018 | TC-033 |
 | RULE-019 | TC-053, TC-054 |
 | RULE-020 | TC-043, TC-044, TC-251 |
-| RULE-021 | TC-300, TC-308 |
-| RULE-022 | TC-012, TC-056, TC-296 |
+| RULE-021 | TC-301, TC-309 |
+| RULE-022 | TC-012, TC-056, TC-297 |
 | RULE-023 | TC-065 |
 | RULE-024 | TC-069, TC-073, TC-075 |
 | RULE-025 | TC-070, TC-071, TC-072 |
@@ -211,10 +211,10 @@ API, ADR and code are filled in phases 04 and 05, test status in phase 08.
 | RULE-048 | TC-121, TC-142, TC-143 |
 | RULE-049 | TC-146, TC-148 |
 | RULE-050 | TC-146, TC-147 |
-| RULE-051 | TC-149, TC-212, TC-227, TC-247, TC-250, TC-307 |
+| RULE-051 | TC-149, TC-212, TC-227, TC-247, TC-250, TC-308 |
 | RULE-052 | TC-144 |
-| RULE-053 | TC-113, TC-116, TC-152, TC-301 |
-| RULE-054 | TC-151, TC-301 |
+| RULE-053 | TC-113, TC-116, TC-152, TC-302 |
+| RULE-054 | TC-151, TC-302 |
 | RULE-055 | TC-153, TC-154 |
 | RULE-056 | TC-155, TC-156, TC-162, TC-164 |
 | RULE-057 | TC-157, TC-158 |
@@ -231,7 +231,7 @@ API, ADR and code are filled in phases 04 and 05, test status in phase 08.
 | RULE-068 | TC-184 |
 | RULE-069 | TC-166, TC-167 |
 | RULE-070 | TC-174, TC-185 |
-| RULE-071 | TC-055, TC-057, TC-163, TC-320 |
+| RULE-071 | TC-055, TC-057, TC-163, TC-321 |
 | RULE-072 | TC-195 |
 | RULE-073 | TC-196, TC-197 |
 | RULE-074 | TC-198, TC-199, TC-200 |
@@ -243,39 +243,39 @@ API, ADR and code are filled in phases 04 and 05, test status in phase 08.
 | RULE-080 | TC-225, TC-226, TC-232, TC-233 |
 | RULE-081 | TC-229, TC-230, TC-231, TC-233 |
 | RULE-082 | TC-223 |
-| RULE-083 | TC-316, TC-317 |
-| RULE-084 | TC-074, TC-256, TC-295, TC-315 |
+| RULE-083 | TC-317, TC-318 |
+| RULE-084 | TC-074, TC-256, TC-296, TC-316 |
 | RULE-085 | TC-073, TC-074, TC-080 |
 | RULE-086 | TC-073, TC-263 |
-| RULE-087 | TC-286, TC-287, TC-288, TC-289, TC-326 |
-| RULE-088 | TC-293, TC-294 |
+| RULE-087 | TC-286, TC-287, TC-288, TC-289, TC-290, TC-327 |
+| RULE-088 | TC-294, TC-295 |
 | RULE-089 | TC-033, TC-096 |
 | RULE-090 | TC-034, TC-035 |
 | RULE-091 | TC-267, TC-268, TC-269 |
 | RULE-092 | TC-264, TC-270, TC-271 |
-| RULE-093 | TC-255, TC-257, TC-258, TC-259, TC-272, TC-304 |
+| RULE-093 | TC-255, TC-257, TC-258, TC-259, TC-272, TC-305 |
 | RULE-094 | TC-265 |
-| RULE-095 | TC-302 |
+| RULE-095 | TC-303 |
 | RULE-096 | TC-281, TC-282, TC-283, TC-285 |
-| RULE-097 | TC-298, TC-303 |
+| RULE-097 | TC-299, TC-304 |
 | RULE-098 | TC-284 |
 | RULE-099 | TC-255, TC-277, TC-278 |
 | RULE-100 | TC-277, TC-279 |
 | RULE-101 | TC-273, TC-274, TC-275 |
 | RULE-102 | TC-260, TC-261, TC-262 |
-| RULE-103 | TC-235, TC-314 |
+| RULE-103 | TC-235, TC-315 |
 | RULE-104 | TC-234, TC-236 |
 | RULE-105 | TC-238, TC-239, TC-240 |
 | RULE-106 | TC-241, TC-242 |
 | RULE-107 | TC-243, TC-244, TC-245, TC-247, TC-248, TC-252, TC-253, TC-254 |
 | RULE-108 | TC-216, TC-217, TC-218, TC-249 |
-| RULE-109 | TC-102, TC-165, TC-206, TC-213, TC-318 |
-| RULE-110 | TC-321, TC-322, TC-323 |
-| RULE-111 | TC-305, TC-306, TC-307, TC-308 |
-| RULE-112 | TC-326, TC-327 |
-| RULE-113 | TC-324, TC-325 |
-| RULE-114 | TC-328 |
-| RULE-115 | TC-309, TC-310, TC-312, TC-313 |
+| RULE-109 | TC-102, TC-165, TC-206, TC-213, TC-319 |
+| RULE-110 | TC-322, TC-323, TC-324 |
+| RULE-111 | TC-306, TC-307, TC-308, TC-309 |
+| RULE-112 | TC-327, TC-328 |
+| RULE-113 | TC-325, TC-326 |
+| RULE-114 | TC-329 |
+| RULE-115 | TC-310, TC-311, TC-313, TC-314 |
 | EC-001 | TC-007 |
 | EC-002 | TC-006 |
 | EC-003 | TC-036 |
@@ -306,7 +306,7 @@ API, ADR and code are filled in phases 04 and 05, test status in phase 08.
 | EC-028 | TC-133 |
 | EC-029 | TC-127 |
 | EC-030 | TC-126 |
-| EC-031 | TC-128, TC-319 |
+| EC-031 | TC-128, TC-320 |
 | EC-032 | TC-041 |
 | EC-033 | TC-150 |
 | EC-034 | TC-145 |
@@ -328,17 +328,17 @@ API, ADR and code are filled in phases 04 and 05, test status in phase 08.
 | EC-050 | TC-259 |
 | EC-051 | TC-280 |
 | EC-052 | TC-285 |
-| EC-053 | TC-292 |
+| EC-053 | TC-293 |
 | EC-054 | TC-236 |
 | EC-055 | TC-237 |
 | EC-056 | TC-218, TC-219 |
 | EC-057 | TC-214 |
 | EC-058 | TC-215 |
-| EC-059 | TC-311 |
+| EC-059 | TC-312 |
 | EC-060 | TC-179 |
-| EC-061 | TC-291 |
+| EC-061 | TC-292 |
 | EC-062 | TC-092 |
-| EC-063 | TC-290 |
+| EC-063 | TC-291 |
 
 ## Coverage summary (filled in phase 08)
 
