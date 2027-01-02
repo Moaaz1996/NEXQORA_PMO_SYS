@@ -47,7 +47,7 @@ NEXQORA is an enterprise, multi-tenant web platform for PMOs (project management
 - **Our Credentials** holds the system URL, base URL and IP address per environment (staging, UAT, production). Usernames and passwords are kept in the credentials of services and of partner products.
 - **Linking to a PMO:** a workspace created by a PMO is linked to it automatically. A PMO can also invite an existing workspace by its unique ID. The Workspace Admin sees what the PMO will track and must accept. Saved passwords are never shared with the PMO.
 - **Sign-in only, no sign-up:** the Platform Admin invites the first user of each customer. At first login, that user chooses **PMO** or **Product based**. A PMO invites only Workspace Admins, and a Workspace Admin invites the other users. A person without an account cannot log in.
-- **Separate admin login:** the Platform Admin and its sub admins sign in at their own login address, different from the one for PMOs and workspace users.
+- **Separate admin login:** the Platform Admin and its sub admins sign in at their own login address, different from the one for PMOs and workspace users. This login always asks for an authenticator code and blocks repeated wrong attempts.
 - A user can belong to several workspaces and switch between them.
 - A public landing page has an interest form, so the Platform Admin can invite interested companies.
 

@@ -39,7 +39,7 @@ All changes are in `docs/01-idea/idea-brief.md`.
 | 17 | 4 | Not stated | Partner documents appear automatically in the product's documents page, in a section per partner | Decided |
 | 18 | 4 | Not stated | List of workspace sections, from the owner's diagram | Decided |
 | 19 | 4 | Not stated | Our Credentials holds URLs and IP addresses; usernames and passwords stay with services and partner products | Decided |
-| 20 | 4 | Not stated | Separate login address for the Platform Admin | Decided |
+| 20 | 4 | Not stated | Separate login address for the Platform Admin, with an authenticator code and a block on repeated wrong attempts | Decided |
 | 21 | 4 | Not stated | Partner sections in product documents follow partner permission; a user limit cannot go below current users | Decided |
 
 ## 4. Impact
