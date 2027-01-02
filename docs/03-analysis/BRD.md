@@ -2,11 +2,13 @@
 
 | Version | Date | Author | Approved by | Status |
 |---|---|---|---|---|
-| 0.1 | 2027-01-02 | business-analyst | | Draft, waiting for the owner to confirm the rules |
+| 0.1 | 2027-01-02 | business-analyst | | First draft |
+| 1.0 | 2027-01-02 | business-analyst | | In review. Includes the owner's answers of 2027-01-02 |
 
 **How to read this document.** Each rule and edge case has a status:
 - **Decided**: the owner decided or agreed it in the approved [Idea Brief](../01-idea/idea-brief.md) (v2.0, CR-001) or [Market research](../02-research/market-research.md).
-- **Proposed**: our suggestion to fill a gap. It becomes final when the owner confirms it. The ones that change money, access or data ownership are listed in section 12.
+- **Proposed**: our suggestion to fill a gap. It becomes final when the owner merges the phase 03 pull request.
+- **Decided 2027-01-02**: the owner's answers to the questions in section 12.
 
 Names and numbers in examples are invented.
 
@@ -110,8 +112,8 @@ R = does the work, A = accountable, C = consulted, I = informed.
 | RULE-015 | Each workspace has exactly one Workspace Admin. The role can be passed to another active user | Workspace | The CEO leaves and passes the role to the COO first | See RULE-016 | Proposed |
 | RULE-016 | If the Workspace Admin is no longer available, the PMO can replace them in a workspace it created. In every other workspace only the Platform Admin can, after checking a written request | Workspace | – | None | Proposed |
 | RULE-017 | A sub admin is a user with Users: Manage. They cannot give a permission they do not have themselves, and cannot change or remove the Workspace Admin | Workspace users | A sub admin without "Show passwords" cannot give it | None | Sub admins decided; limits Proposed |
-| RULE-018 | There are two user types. A **full user** can be given any permission and can be assigned work. A **viewer** can only have View, and cannot be assigned work or be given the extra permissions | Workspace users | A board member who only reads dashboards = viewer | None | Proposed |
-| RULE-019 | A full user with View on Project Delivery, or on the partner, can still update the status, comments and files of tasks and actions assigned to them | Tasks | A developer moves their own task to Done but cannot change other tasks | None | Proposed |
+| RULE-018 | There is one kind of user. Every user takes a place in the plan, also a user who can only view | Workspace users | A board member who only reads dashboards = 1 user | None | Decided 2027-01-02 |
+| RULE-019 | A user with View on Project Delivery, or on the partner, can still update the status, comments and files of tasks and actions assigned to them | Tasks | A developer moves their own task to Done but cannot change other tasks | None | Proposed |
 | RULE-020 | A permission change or removal takes effect at the user's next click, and within 60 seconds at most | All | A removed user with an open page cannot load anything more | None | Proposed |
 | RULE-021 | Platform sub admins see only the platform sections and the customers the Platform Admin gave them | Platform users | A support sub admin cannot open Plans | None | Proposed |
 
@@ -121,17 +123,17 @@ R = does the work, A = accountable, C = consulted, I = informed.
 |---|---|---|---|---|---|
 | RULE-022 | Each workspace has a unique ID that never changes, is never used again, and cannot be guessed (at least 8 random letters and digits) | Workspaces | WS-7K3M9QTA | None | Unique ID decided; format Proposed |
 | RULE-023 | A workspace created by a PMO is linked to it from the first moment. To create it the PMO gives the workspace name, category, admin name, email, mobile number and user limit | PMO | – | None | Decided |
-| RULE-024 | A PMO invites an existing workspace by its ID. The link starts only when the Workspace Admin accepts. Before accepting, the admin must see the PMO's name, what will be tracked, the user limit, the feature level after joining, and whether the PMO uses AI | PMO | – | None | Invite and accept decided; list of details Proposed |
+| RULE-024 | A PMO invites an existing workspace by its ID. The link starts only when the Workspace Admin accepts. Before accepting, the admin must see: the PMO's name, what will be tracked, the user limit, the features after joining, whether the PMO uses AI, that their own plan is cancelled without money back, and that the workspace cannot leave by itself | PMO | – | None | Invite and accept decided; list of details Proposed |
 | RULE-025 | A link invitation is valid for 14 days (setting). The PMO gets the same message whether the ID exists or not, and can send at most 20 invitations a day (setting) | PMO | Wrong ID → "If this workspace exists, its admin received your invitation" | None | Proposed |
-| RULE-026 | A workspace can be linked to only one PMO at a time | PMO | A second PMO sends an invitation → the admin must leave the first PMO before accepting | None | Proposed (suggested in CR-001) |
+| RULE-026 | A workspace can be linked to only one PMO at a time | PMO | A second PMO sends an invitation → it cannot be accepted while the first link exists | None | Decided 2027-01-02 |
 | RULE-027 | A PMO can only view. It must not add, change or delete anything inside a workspace. It can only change the workspace's user limit, what it tracks, and the link itself | PMO | The PMO sees a late task and contacts the admin | RULE-016 | Decided |
-| RULE-028 | The PMO chooses what to track, per workspace, from this list: progress and phases; roadmap and milestones; late tasks; risks and issues; budget; workload; open meeting actions | PMO | The PMO tracks progress and risks only | None | Choosing decided; list Proposed |
-| RULE-029 | The PMO must never see: saved passwords, keys and other credentials, test users, document files, meeting minutes text, contacts, AI chats, or personal details of users other than name and role | PMO | The PMO sees "Action late: owner Sara" but not the minutes | None | Passwords decided; rest Proposed |
+| RULE-028 | The PMO chooses what to track, per workspace, from this list: progress and phases; roadmap and milestones; late tasks; risks and issues; budget; workload; open meeting actions | PMO | The PMO tracks progress and risks only | None | Decided 2027-01-02 |
+| RULE-029 | The PMO must never see: documents, contacts, meeting minutes, saved passwords, keys and other credentials, test users, AI chats, or personal details of users other than name and role | PMO | The PMO sees "Action late: owner Sara" but not the minutes | None | Decided 2027-01-02; test users, AI chats and personal details Proposed |
 | RULE-030 | In a workspace that joined by invitation, adding something new to track needs the Workspace Admin's approval. In a workspace the PMO created, it does not, but the admin is notified. Removing something never needs approval | PMO | – | None | Proposed |
-| RULE-031 | A workspace's user limit must be at least 1, must not be below the full users and waiting invitations it already has, and the sum of all limits must not be more than the users in the PMO's plan (included + extra) | PMO | Plan 30 users: limits 12 + 10 + 8 = 30. A 4th limit → buy extra users first | None | Lower limit decided; sum Proposed |
-| RULE-032 | A workspace that joined by invitation can leave at any time. A workspace the PMO created can leave only if the PMO or the Platform Admin agrees. A PMO can end any link | PMO | – | None | Proposed |
-| RULE-033 | When a link ends, the PMO loses access at once and the workspace keeps all its data. The workspace keeps the same features and user limit for 30 days (setting) to buy its own plan, then RULE-087 applies | PMO | Link ends 1 March → own plan needed by 31 March | If it still has its own paid plan, that plan simply continues | Proposed (suggested in CR-001) |
-| RULE-034 | Workspace states: Active, Read-only, Locked, Archived. Only Active allows changes. An archived workspace is read-only, sends no notifications and frees its place in the PMO's plan. Making it active again needs a free place | Workspaces | – | None | Proposed |
+| RULE-031 | A workspace's user limit must be at least 1, must not be below the users and waiting invitations it already has, and the sum of all limits must not be more than the users in the PMO's plan (included + extra) | PMO | Plan 30 users: limits 12 + 10 + 8 = 30. A 4th limit → buy extra users first | None | Lower limit decided; sum Proposed |
+| RULE-032 | A workspace cannot leave its PMO by itself, whether it was created or invited. Only the PMO can remove a workspace | PMO | The admin has no "Leave" button, and sees who to contact | RULE-088 | Decided 2027-01-02 |
+| RULE-033 | When the PMO removes a workspace, the PMO loses access at once and the workspace is locked. For 30 days its Workspace Admin can only export the data or buy an own plan. Buying a plan opens the workspace again with all its data. After 30 days the data is deleted | PMO | Removed on 1 March → export or plan possible until 31 March | None | Removal and export decided 2027-01-02; lock and own plan Proposed, to match RULE-087 |
+| RULE-034 | Workspace states: Active, Locked, Archived. Only Active allows work. Locked: see RULE-033 and RULE-087. An archived workspace can only be viewed, sends no notifications and frees its place in the PMO's plan. Making it active again needs a free place | Workspaces | – | None | Proposed |
 
 ### 6.4 Products, partners and services
 
@@ -140,7 +142,7 @@ R = does the work, A = accountable, C = consulted, I = informed.
 | RULE-035 | A product needs a name and a code. The code must be unique in the workspace, without looking at capital letters | Products | "PAY-01" exists → "pay-01" refused | Another workspace can use the same code | Fields decided; uniqueness Proposed |
 | RULE-036 | A partner's product must be chosen from the workspace's product list. The same product can be added to a partner only once, and to many partners | Partners | Product "Wallet" under partner A and partner B = two separate partner products | None | Decided; "only once" Proposed |
 | RULE-037 | Phases and delivery exist only for a product under a partner. Work without a partner is tracked in the workspace's Project Delivery section | Products | – | None | Decided |
-| RULE-038 | Each partner product has at least one internal owner, who must be an active full user of the workspace | Partner products | The owner leaves → see EC-012 | None | Owner decided; "at least one" Proposed |
+| RULE-038 | Each partner product has at least one internal owner, who must be an active user of the workspace | Partner products | The owner leaves → see EC-012 | None | Owner decided; "at least one" Proposed |
 | RULE-039 | A partner needs a unique name and a category. Logo and documents are optional. Starting categories are Platform, Financial entity and Bank, and the workspace can add its own | Partners | – | None | Fields decided; rest Proposed |
 | RULE-040 | A product used by a partner, or a service used by a partner product, cannot be deleted. It can be archived: it stays where it is used, and cannot be chosen again | Products, services | – | None | Proposed |
 | RULE-041 | Deleted items stay in a trash for 30 days (setting) and can be restored with everything they contain. After that they are deleted for good | All records | – | Passwords in the trash cannot be shown | Proposed |
@@ -152,8 +154,8 @@ R = does the work, A = accountable, C = consulted, I = informed.
 | RULE-042 | A product's documents page has a **General** section and one section for each partner that has this product. A file added under a partner's product appears in that partner's section at once. It is one file shown in two places, with one version history | Product documents | A new version uploaded in either place is seen in both | Files in Partner Details are not product files, so they do not appear | Decided |
 | RULE-043 | A user who cannot see a partner must not see its section, its name or a count of hidden files. Changing a file from the product page needs the same permission as changing it under the partner | Product documents | – | None | Decided; second part Proposed |
 | RULE-044 | Uploading a file to replace another keeps the old one as an earlier version. All versions are kept, with number, user, date and note. Restoring an old version creates a new one | Documents | v3 restored while v5 is latest → becomes v6 | None | Versions decided; details Proposed |
-| RULE-045 | One file can be at most 100 MB (setting). Files that can run programs are refused. Every file is checked for viruses before anyone can open it | Documents | setup.exe → refused | None | Proposed |
-| RULE-046 | Storage included = 2 GB for each user in the plan (setting). At 80% the admin is warned. At 100% new uploads stop and everything else works | Documents | Workspace Starter: 10 users = 20 GB. PMO Business: 75 users = 150 GB for all its workspaces | None | Proposed |
+| RULE-045 | One file can be at most 100 MB (setting). Files that can run programs are refused. Every file is checked for viruses before anyone can open it | Documents | setup.exe → refused | None | Size decided 2027-01-02; rest Proposed |
+| RULE-046 | Storage included = 2 GB for each user in the plan (setting). At 80% the admin is warned. At 100% new uploads stop and everything else works | Documents | Workspace Starter: 10 users = 20 GB. PMO Business: 75 users = 150 GB for all its workspaces | None | Size decided 2027-01-02; rest Proposed |
 | RULE-047 | A document can have an expiry date. Its owner is reminded 30, 7 and 1 days before | Documents | A compliance certificate | None | Proposed |
 
 ### 6.6 Credentials
@@ -176,11 +178,11 @@ R = does the work, A = accountable, C = consulted, I = informed.
 | RULE-056 | Phases can overlap. An end date must not be before the start date. A sub-phase must be inside the dates of its phase | Phases | Sub-phase ends later than its phase → the user can extend the phase or cancel | None | Overlap decided; rest Proposed |
 | RULE-057 | A phase can be Completed only when all its sub-phases are Completed or Skipped, all its tasks are Done or Cancelled, its required documents are uploaded and, if the template asks for it, a user with "Approve phases" approved it | Phases | 1 required document missing → the screen names it | None | Documents and approval decided; rest Proposed |
 | RULE-058 | The person who asks to close a phase cannot approve it. A refusal needs a reason and returns the phase to In progress | Phases | – | The Workspace Admin can approve their own request if nobody else has the permission; this is logged | Proposed |
-| RULE-059 | **Progress is calculated, never typed.** A sub-phase with tasks = done tasks ÷ all tasks. A sub-phase without tasks = 100% when Completed, else 0%. A phase = average of its sub-phases and of the tasks directly under it. A partner product = average of its phases. Skipped parts and cancelled tasks are left out. Show whole numbers, rounded down | Progress | Phase with 4 parts: 100%, 50%, 100%, 0% → 62.5 → **62%** | A phase without any parts = 100% when Completed, else 0% | Calculated decided; formula Proposed |
-| RULE-060 | Project Delivery progress = done tasks ÷ all tasks, without cancelled ones. It is shown separately from partner progress and never mixed into one number | Progress | 30 of 40 tasks → 75% | No tasks → "No data", not 0% | Proposed |
+| RULE-059 | **Progress is calculated, never typed.** A sub-phase with tasks = done tasks ÷ all tasks. A sub-phase without tasks = 100% when Completed, else 0%. A phase = average of its sub-phases and of the tasks directly under it. A partner product = average of its phases. Skipped parts and cancelled tasks are left out. Show whole numbers, rounded down | Progress | Phase with 4 parts: 100%, 50%, 100%, 0% → 62.5 → **62%** | A phase without any parts = 100% when Completed, else 0% | Decided 2027-01-02 |
+| RULE-060 | Project Delivery progress = done tasks ÷ all tasks, without cancelled ones. It is shown separately from partner progress and never mixed into one number | Progress | 30 of 40 tasks → 75% | No tasks → "No data", not 0% | Decided 2027-01-02 |
 | RULE-061 | A baseline is a saved copy of the planned dates. A user with Manage saves it. Saving a new one needs a reason, and the old ones are kept | Baseline | – | None | Baseline decided; rest Proposed |
-| RULE-062 | Days late = the larger of: (a) today minus the end date, if the item is not finished; (b) current end date minus baseline end date. Never below 0. Calendar days | Lateness | Baseline 1 March, moved to 10 March → 9 days late, even before 10 March | Without a baseline only (a) is used | Proposed |
-| RULE-063 | Health of a partner product: **Red** if any open phase or milestone is more than 7 days late, or a critical risk or issue is open. **Amber** if any is 1–7 days late, or a high risk or issue is open. **Green** otherwise. The workspace can change the two day limits | Health | 8 days late → Red, 7 days late → Amber | Nobody can change the colour by hand, but a manager can add a comment next to it | Automatic decided; limits and "not by hand" Proposed |
+| RULE-062 | Days late = the larger of: (a) today minus the end date, if the item is not finished; (b) current end date minus baseline end date. Never below 0. Calendar days | Lateness | Baseline 1 March, moved to 10 March → 9 days late, even before 10 March | Without a baseline only (a) is used | Decided 2027-01-02 |
+| RULE-063 | Health of a partner product: **Red** if any open phase or milestone is more than 7 days late, or a critical risk or issue is open. **Amber** if any is 1–7 days late, or a high risk or issue is open. **Green** otherwise. The workspace can change the two day limits. Nobody can change the colour by hand. Every colour has a hint that explains its meaning and the reason in simple words | Health | Hint: "Red: needs action now. Phase Testing is 9 days late" | A manager can add a comment next to it (Proposed) | Decided 2027-01-02 |
 
 ### 6.8 Work: roadmap, tasks and board
 
@@ -228,25 +230,25 @@ Prices, included users and workspaces are in [Market research §7.2](../02-resea
 
 | ID | Rule | Applies to | Example | Exception | Status |
 |---|---|---|---|---|---|
-| RULE-084 | A workspace without a PMO pays its own plan. A PMO pays for every linked workspace, created or invited. A linked workspace never receives a bill | Billing | – | RULE-085 | Decided |
-| RULE-085 | When a workspace with its own paid plan joins a PMO, its plan runs to its end date and then is not renewed. No money is returned. Its place and user limit are taken from the PMO's plan from the day it joins | Billing | Yearly plan paid until 31 December, joins in June → PMO limits count from June, own plan stops on 31 December | None | Proposed (suggested in CR-001) |
-| RULE-086 | A linked workspace has the features of the higher level of the PMO's plan and its own still-running plan | Billing | Own Business plan until December, PMO on Starter → Business until December, then Starter | None | Proposed |
-| RULE-087 | If a payment fails or a plan ends: **days 1–7** everything works and payment is tried again on days 1, 3, 5 and 7; **days 8–37** read-only (view and export); **days 38–97** locked, only the admin can enter, to pay or export; **day 98** all data is deleted. Emails are sent at each step, and 30, 7 and 1 days before deletion (settings) | Billing | – | A trial skips days 1–7, has no export, and is deleted after the same periods | Proposed |
-| RULE-088 | If a PMO does not pay, its linked workspaces follow the same steps. Each Workspace Admin is told on day 1, and can buy an own plan at any time. That ends the link | Billing | – | None | Proposed |
-| RULE-089 | Places are counted like this: every active **full user** and every waiting invitation for a full user takes one place. The Workspace Admin is counted. A person in two workspaces takes one place in each. PMO team members take places in the PMO's plan. **Viewers are free**, up to the same number as the full users in the plan | Plans | Starter: 10 full users + up to 10 viewers | None | Proposed |
-| RULE-090 | At the user limit, no more full users can be invited until someone is removed, extra users are bought or the PMO raises the limit | Plans | 10 of 10 used → the invite button explains the choices | None | Decided; messages Proposed |
-| RULE-091 | Extra users and extra workspaces can be bought at any time. They are charged for the days left in the period and start after payment. Reducing them starts at the next period | Add-ons | 1 extra Starter user, 15 of 30 days left: 45 × 15/30 = SAR 22.50 + VAT | None | Add-ons decided; rest Proposed |
+| RULE-084 | A workspace without a PMO pays its own plan. A PMO pays for every linked workspace, created or invited. A linked workspace never receives a bill | Billing | – | None | Decided |
+| RULE-085 | When a workspace with its own paid plan joins a PMO, it uses the PMO's plan from the day it joins. Its own plan and add-ons are cancelled the same day. No money is returned | Billing | Yearly plan paid until 31 December, joins on 10 June → own plan ends on 10 June | None | Decided 2027-01-02 |
+| RULE-086 | A linked workspace has the features of the PMO's plan | Billing | Own Business plan, joins a PMO on Starter → Starter features. The admin sees this before accepting | None | Proposed, follows from RULE-085 |
+| RULE-087 | **No grace period.** When a plan or trial ends and is not paid, the workspace is locked at that moment: nobody can work, and the Workspace Admin sees only the page to pay. The data is kept for 30 days (setting). Paying within 30 days opens everything again, and the new period starts on the payment day. After 30 days the data is deleted. Emails are sent 7, 3 and 1 days before the plan ends, when it is locked, and 7 and 1 days before deletion | Billing | Plan ends 31 March at 23:59, no payment → locked on 1 April, deleted after 30 April | Export while locked is possible only in RULE-033 and RULE-088 | Decided 2027-01-02; emails Proposed |
+| RULE-088 | When a PMO's plan ends, the PMO page and all its linked workspaces are locked in the same way. Each Workspace Admin is told at once, and can export the data or buy an own plan within the 30 days. Buying an own plan ends the link | Billing | – | If the PMO pays first, everything opens again | Proposed |
+| RULE-089 | Places are counted like this: every active user and every waiting invitation takes one place, whatever the permissions. The Workspace Admin is counted. A person in two workspaces takes one place in each. PMO team members take places in the PMO's plan. There are no free viewers | Plans | Starter: 10 users = the admin + 9 others | None | No free users decided 2027-01-02; counting details Proposed |
+| RULE-090 | At the user limit, nobody can be invited until someone is removed, extra users are bought or the PMO raises the limit | Plans | 10 of 10 used → the invite button explains the choices | None | Decided; messages Proposed |
+| RULE-091 | Extra users and extra workspaces can be bought at any time, are paid in full before use, and end on the same day as the plan. The customer pays at once for all the days left in the plan: to the end of the month on a monthly plan, to the end of the year on a yearly plan. They renew together with the plan. Reducing them starts at the next period | Add-ons | Monthly: 1 extra Starter user, 15 of 30 days left: 45 × 15/30 = SAR 22.50 + VAT. Yearly: 1 extra Starter user, 146 of 365 days left: 450 × 146/365 = SAR 180.00 + VAT, paid at once | None | Decided 2027-01-02; price by days left Proposed |
 | RULE-092 | Moving to a bigger plan starts at once, and the customer pays the difference for the days left. Moving to a smaller plan starts at the next period, and only if users, workspaces and storage fit | Plans | Starter → Business, 20 of 30 days left: (1,299 − 449) × 20/30 = SAR 566.67 + VAT 85.00 = SAR 651.67 | None | Proposed |
-| RULE-093 | Billing is monthly or yearly. Yearly price = 10 × monthly, also for add-ons. Plans renew automatically until cancelled. Cancelling stops the next renewal, and the paid time can be used | Plans | – | None | Periods and price decided; renewal Proposed |
+| RULE-093 | Billing is monthly or yearly. Plans are paid before use, and start on the day of payment. Yearly price = 10 × monthly, also for add-ons. Plans renew automatically until cancelled. Cancelling stops the next renewal, and the paid time can be used. No money is returned | Plans | Paid on 5 March at 14:00 → works from 5 March at 14:00 | Money paid by mistake or twice is always returned (RULE-102) | Decided 2027-01-02 |
 | RULE-094 | The billing page must show when the next bigger plan costs less than the current plan with its add-ons | Plans | Workspace Starter with 29 users: 449 + 19 × 45 = 1,304 > 1,299 → shows Business | None | Decided (Research §7.5) |
 | RULE-095 | A new price applies to new customers at once, and to existing customers at their next renewal, with an email at least 30 days before | Plans | – | None | Proposed |
-| RULE-096 | The trial is 7 days (setting), starts at the first login of the first user, and is given once per company. Limits: 5 full users, and 2 workspaces for a PMO. No credentials, external integrations, API or data export. Microsoft and Google sign-in work | Trial | Invited on Sunday, first login Wednesday → ends the next Wednesday at the same time | None | Decided; "once" Proposed |
-| RULE-097 | The Platform Admin can extend a trial, up to 30 days in total (setting), with a reason | Trial | – | None | Proposed (Research §13) |
+| RULE-096 | The trial is 7 days, starts at the first login of the first user, and is given once per company. The Platform Admin decides its length, which features are open and the limits. Starting values: 5 users, and 2 workspaces for a PMO; no credentials, external integrations, API or data export. Microsoft and Google sign-in work | Trial | Invited on Sunday, first login Wednesday → ends the next Wednesday at the same time | None | Decided 2027-01-02; "once" Proposed |
+| RULE-097 | The Platform Admin can change the trial settings for all new trials, or for one customer with a reason | Trial | A large company gets 14 days | None | Settings decided 2027-01-02; for one customer Proposed |
 | RULE-098 | A new customer can choose sample data. It is marked as sample, can be removed with one click, and is not counted in KPIs | Trial | – | None | Proposed (Research §13) |
 | RULE-099 | Prices are shown without VAT, next to the text "VAT not included". VAT is 15% (setting), calculated on the invoice total and rounded to 2 decimals, half up | Invoices | 1,299.00 + 194.85 = SAR 1,493.85 | Customers outside Saudi Arabia: wait for the tax adviser | Decided; rounding Proposed |
 | RULE-100 | Every payment gets a tax invoice that follows ZATCA e-invoicing. An issued invoice is never changed or deleted. Corrections are made with a credit note | Invoices | – | None | Decided (law) |
-| RULE-101 | For bank transfer, the plan starts or renews when the Platform Admin marks the invoice as paid, with the bank reference. The invoice is due in 14 days (setting), and days 1–7 of RULE-087 start after the due date | Payment | – | None | Method decided; details Proposed |
-| RULE-102 | The same payment must never be taken or counted twice. Card details are never stored in NEXQORA | Payment | Double click on Pay → one payment | None | Proposed |
+| RULE-101 | For bank transfer, the plan starts or renews only when the Platform Admin marks the invoice as paid, with the bank reference. The renewal invoice is sent 14 days before the plan ends (setting). If it is not marked as paid by the end, RULE-087 applies | Payment | – | None | Method decided; details Proposed |
+| RULE-102 | The same payment must never be taken or counted twice. If it still happens, the second one is returned. Card details are never stored in NEXQORA | Payment | Double click on Pay → one payment | None | Proposed |
 
 ### 6.13 Notifications, integrations, data and platform
 
@@ -260,7 +262,7 @@ Prices, included users and workspaces are in [Market research §7.2](../02-resea
 | RULE-108 | Excel import shows a preview first. Wrong rows are listed with the reason and are not imported. Correct rows are imported only after the user confirms. At most 5,000 rows a file (setting) | Import | 100 rows, 4 wrong → "Import 96 rows?" | None | Import decided; rest Proposed |
 | RULE-109 | An export contains only what the user can see, in the language of their screen, and is logged | Export | – | None | Proposed |
 | RULE-110 | The audit log records who, what, when, where (IP address and device) and the result. Nobody can change or delete an entry. All plans record. Starter does not show it, Business shows 12 months, Enterprise shows everything | Audit | – | None | Decided (Research §7.3); "cannot change" Proposed |
-| RULE-111 | The Platform Admin and sub admins cannot open a customer's workspace content by default. For support they need a reason, get view-only access for 60 minutes (setting), and the Workspace Admin is notified at once. Secrets stay hidden | Platform access | – | None | Proposed |
+| RULE-111 | The Platform Admin can open a customer's workspace to view only, and cannot change anything in it. The customer does not get a message. A sub admin needs the permission and the customer on their list. Secrets stay hidden. Each visit is recorded in the platform's own audit log with a reason, and ends after 60 minutes (setting). The terms and privacy notice say in general that the NEXQORA team can view a workspace for support | Platform access | – | None | View only and no message decided 2027-01-02; log, time and terms Proposed |
 | RULE-112 | Customer data, files and backups must be stored in Saudi Arabia | All data | – | Text sent to the customer's own AI provider (RULE-079) and to tools the customer connects | Decided |
 | RULE-113 | A person can ask to see, correct or delete their personal data, and gets an answer within 30 days. When a user is deleted, their name in old records becomes "Former user" if they ask for it | Privacy | – | Invoices and logs that the law requires are kept | 30 days: current PDPL rule [L1]; rest Proposed |
 | RULE-114 | If a personal data breach could cause harm, the authority (SDAIA) must be told within 72 hours of learning about it | Privacy | – | A draft rule would include every breach [L1] | Law |
@@ -283,7 +285,7 @@ All expected behaviours are **Proposed** unless the related rule is Decided.
 | EC-010 | Permission is removed while the user is filling in a form | Save is refused with a clear message. The text stays on screen so it can be copied | RULE-020 |
 | EC-011 | The Workspace Admin tries to remove themselves | Refused until the role is passed to someone else | RULE-015 |
 | EC-012 | A removed user still owns partner products, tasks, risks or actions | Before removal the admin sees the list and chooses a new owner, or removes anyway. Then the items are marked "No owner" and appear on the admin's dashboard | RULE-038 |
-| EC-013 | A full user with assigned work is changed to viewer | The admin must first give the work to others | RULE-018 |
+| EC-013 | A user with assigned work loses access to the partner or section of that work | The admin sees the list of work first, and gives it to others or keeps it without an owner | RULE-012, RULE-038 |
 | EC-014 | Two people take the last free place at the same time | Only one succeeds. The other sees the limit message | RULE-090 |
 | EC-015 | The PMO lowers a limit while the workspace sends an invitation | The system counts again when saving. The limit never goes below used places | RULE-031 |
 | EC-016 | The PMO has no free workspace place or too few users when the admin accepts | Accepting is refused. Both sides are told. The invitation stays open until it expires | RULE-024, RULE-031 |
@@ -291,10 +293,10 @@ All expected behaviours are **Proposed** unless the related rule is Decided.
 | EC-018 | The PMO changes what it wants to track while the invitation is waiting | The admin sees the new list and a note that it changed | RULE-024 |
 | EC-019 | A workspace with a trial joins a PMO | The trial ends at once, and the PMO's plan applies | RULE-085 |
 | EC-020 | Features are lost after a plan change (for example custom fields) | The data is kept and can be viewed, not changed. Automations stop. Everything returns if the plan goes up again | RULE-086, RULE-092 |
-| EC-021 | The link ends while the PMO is looking at the workspace | The next click shows "No longer linked". Old exported reports stay with the PMO | RULE-033 |
+| EC-021 | The PMO removes a workspace while its users are working | Their next save is refused, the text stays on screen, and a page explains that the workspace is locked. The admin sees Export and Buy a plan. Reports the PMO already exported stay with the PMO | RULE-033 |
 | EC-022 | A PMO has no linked workspaces yet | The PMO page shows how to create or invite the first one, not empty charts | RULE-023 |
 | EC-023 | The PMO Admin is also invited as a user in one of the workspaces | Allowed. Inside it they have only the permissions the Workspace Admin gave | RULE-027 |
-| EC-024 | A PMO wants to delete a workspace it created | It can archive it or end the link. Only the Workspace Admin can ask for deletion, because the data belongs to the workspace | RULE-027, RULE-032 |
+| EC-024 | A PMO wants to delete a workspace it created | It can archive it or remove it. Removing starts the 30 days of RULE-033, so the admin can still export | RULE-032, RULE-033 |
 | EC-025 | A product is removed from a partner that has phases, files or credentials | The user must type the product name. Everything goes to the trash together | RULE-041 |
 | EC-026 | A restored partner product has a product that was archived | It is restored and shown as archived | RULE-040, RULE-041 |
 | EC-027 | Two users upload a new version of the same file at the same time | Both are kept, as v4 and v5, by time of upload. Nothing is lost. Both users are told | RULE-044 |
@@ -323,7 +325,7 @@ All expected behaviours are **Proposed** unless the related rule is Decided.
 | EC-050 | A yearly plan is bought on 29 February, or a monthly plan on the 31st | It renews on the last day of the shorter month, and later returns to the original day | RULE-093 |
 | EC-051 | The ZATCA service does not answer | The payment stays valid. The invoice is sent again automatically, and the Platform Admin sees it in a list until it is accepted | RULE-100 |
 | EC-052 | The same company asks for a second trial with another email | The Platform Admin sees a warning when the company name, email domain or VAT number was used before | RULE-096 |
-| EC-053 | The trial ends while users are working | A warning is shown 3 days and 1 day before. At the end, the next save is refused, and the text stays on screen | RULE-087, RULE-096 |
+| EC-053 | The trial or plan ends while users are working | A warning is shown 3 days and 1 day before. At the end, the next save is refused, and the text stays on screen | RULE-087, RULE-096 |
 | EC-054 | 500 items become late on the same night | One email with a summary for each user, not 500 | RULE-104 |
 | EC-055 | Email cannot be delivered (wrong address) | The app notification still arrives. After 3 failures the admin sees a warning next to the user | RULE-103 |
 | EC-056 | An import file has wrong columns, more than 5,000 rows, or formulas | Wrong columns or too many rows: refused, with the template offered. Formulas: only the values are read, and nothing runs | RULE-108 |
@@ -331,9 +333,12 @@ All expected behaviours are **Proposed** unless the related rule is Decided.
 | EC-058 | A very large export (for example 50,000 rows) | It is made in the background, and the user is notified. The link works for 24 hours, and only for this user | RULE-109 |
 | EC-059 | The same interest form is sent many times by a robot | It is limited, and the same email is saved once | RULE-115 |
 | EC-060 | The internet is slow or goes offline | The page says so, and keeps what was typed. It never says "Saved" before it is saved | BR-012 |
+| EC-061 | The saved card fails on the renewal day | Payment is tried 24 hours before the end. If it fails, the admin is told at once and can use another card before the end. If nothing is paid by then, the workspace is locked | RULE-087, RULE-093 |
+| EC-062 | A large export is not finished when the 30 days end | An export that started before the end is finished, and the admin has 24 hours to download it. Then the data is deleted | RULE-033 |
+| EC-063 | The customer pays on the last day, while deletion is being prepared | Payment always wins: deletion starts only after a last check that nothing was paid | RULE-087 |
 
 Checklist considered: empty/null (EC-008, 022, 036, 043), boundaries (EC-014, 015, 050), duplicates (EC-001, 003, 028, 048), concurrency (EC-009, 014, 027, 037, 039),
-timeouts and retries (EC-007, 048, 051), partial failure (EC-029, 051, 055), permissions (EC-010 to 013, 021, 032), time zones and dates (EC-041, 042, 050),
+timeouts and retries (EC-007, 048, 051, 061), partial failure (EC-029, 051, 055), permissions (EC-010 to 013, 021, 032), time zones and dates (EC-041, 042, 050),
 currency and rounding (RULE-099, EC-049), localisation (EC-031), deleted or suspended records (EC-012, 024 to 026), abuse (EC-033, 046, 052, 057, 059), slow network (EC-060), large volumes (EC-040, 054, 058).
 
 ## 8. Assumptions
@@ -345,7 +350,7 @@ currency and rounding (RULE-099, EC-049), localisation (EC-031), deleted or susp
 
 ## 9. Constraints
 - **Budget, date and team:** not decided by the owner. The system must be scalable and cheap to run at the start.
-- **Legal:** PDPL, VAT and ZATCA e-invoicing. An adviser must confirm RULE-099, 100, 113 and 114 before launch.
+- **Legal:** PDPL, VAT and ZATCA e-invoicing. An adviser must confirm RULE-093 (no money back), 099, 100, 111, 113 and 114 before launch.
 - **PDPL is changing:** draft changes were open for comments until 5 November 2026. They include storing personal data in the Kingdom (we already plan this) and reporting every breach within 72 hours [L1]. We did not find whether they are final. Check again in phase 04 and before launch.
 - **Invoices** must be kept for at least 6 years, in Saudi Arabia, according to a third-party guide [L2]. The adviser must confirm. Deleting a customer's data (RULE-087) does not delete invoices.
 - **Technical:** responsive web, Arabic and English, data stored in Saudi Arabia.
@@ -375,7 +380,8 @@ Sources, accessed 2027-01-02:
 | Partner | An outside company recorded in a workspace. Partners cannot log in |
 | Partner product | One product of the list, under one partner, with its own records |
 | Project Delivery | The workspace section for work. It is a section name, not a project |
-| Full user / viewer | A paid user who can work / a free user who can only look |
+| User / place | A person with access to a workspace or PMO. Each one takes a place in the plan |
+| Locked | Nobody can work in the workspace. The data is safe for 30 days |
 | Linked workspace | A workspace that a PMO pays for and follows |
 | Baseline | The saved original plan |
 | Health | Green, amber or red, calculated by the system |
@@ -384,22 +390,23 @@ Sources, accessed 2027-01-02:
 | PDPL / SDAIA / ZATCA | Saudi data protection law / its authority / the tax authority |
 | UAT | User acceptance testing environment |
 
-## 12. Open questions
-Our suggestion is already written in the rule. If the owner confirms, nothing changes.
+## 12. Questions and answers
 
 | # | Question | Owner | Due | Answer |
 |---|---|---|---|---|
-| 1 | Time already paid when a workspace joins a PMO (RULE-085): the plan runs to its end, then stops, with no money back? | Moaaz | Before stories | |
-| 2 | Leaving a PMO (RULE-032, 033): invited workspaces can leave freely, created ones need the PMO's agreement, data stays with the workspace, 30 days to buy a plan? | Moaaz | Before stories | |
-| 3 | One PMO per workspace (RULE-026)? | Moaaz | Before stories | |
-| 4 | Viewers are free, up to the number of full users. PMO team members are counted as users (RULE-018, 089)? | Moaaz | Before stories | |
-| 5 | What a PMO can track, and never sees documents, contacts or minutes (RULE-028, 029, 030)? | Moaaz | Before stories | |
-| 6 | When a customer does not pay: 7 days normal, 30 days read-only, 60 days locked, then deleted (RULE-087, 088)? | Moaaz | Before stories | |
-| 7 | Trial: the Platform Admin can extend to 30 days, and sample data is offered (RULE-097, 098)? | Moaaz | Before stories | |
-| 8 | Storage: 2 GB for each user in the plan, 100 MB for each file (RULE-045, 046)? | Moaaz | Before stories | |
-| 9 | The Platform Admin opens a customer's workspace only for support, view-only, 60 minutes, and the customer is told (RULE-111)? | Moaaz | Before stories | |
-| 10 | Progress formula and health colours that nobody changes by hand (RULE-059 to 063)? | Moaaz | Before stories | |
-| 11 | Refund policy and legal texts | Moaaz, adviser | Before launch | |
-| 12 | VAT for customers outside Saudi Arabia | Tax adviser | Before launch | |
-| 13 | Support hours and answer times, also for Enterprise priority support | Moaaz | Before launch | Not decided, because the team is not decided |
-| 14 | Digits in Arabic screens: 123 or ١٢٣ | Moaaz | Phase 04, design | |
+| 1 | Time already paid when a workspace joins a PMO | Moaaz | Answered 2027-01-02 | Own plan is cancelled the same day, no money back, the PMO's plan applies from day one. Plans are paid before use. Add-ons end with the plan, and are paid at once to its end (RULE-085, 091, 093) |
+| 2 | Leaving a PMO | Moaaz | Answered 2027-01-02 | A workspace cannot leave. The PMO can remove it. Its admin can export for 30 days at most (RULE-032, 033) |
+| 3 | More than one PMO | Moaaz | Answered 2027-01-02 | No, one at a time (RULE-026) |
+| 4 | Free viewers | Moaaz | Answered 2027-01-02 | No. Every user is a user (RULE-018, 089) |
+| 5 | What a PMO can track | Moaaz | Answered 2027-01-02 | As in RULE-028 and 029 |
+| 6 | A customer does not pay | Moaaz | Answered 2027-01-02 | No grace period. Locked at once, data kept for 30 days (RULE-087) |
+| 7 | Trial | Moaaz | Answered 2027-01-02 | 7 days. Length, features and limits are set by the platform owner (RULE-096, 097) |
+| 8 | Storage | Moaaz | Answered 2027-01-02 | Agreed: 2 GB for each user, 100 MB for each file (RULE-045, 046) |
+| 9 | The Platform Admin opens a customer's workspace | Moaaz | Answered 2027-01-02 | View only, without a message to the customer (RULE-111) |
+| 10 | Progress formula and health colours | Moaaz | Answered 2027-01-02 | Agreed, with a hint that explains each colour (RULE-059 to 063) |
+| 11 | Legal texts: terms, no-refund rule, and the sentence about support viewing a workspace (RULE-093, 111) | Moaaz, adviser | Before launch | Open |
+| 12 | VAT for customers outside Saudi Arabia | Tax adviser | Before launch | Open |
+| 13 | Support hours and answer times, also for Enterprise priority support | Moaaz | Before launch | Open, because the team is not decided |
+| 14 | Digits in Arabic screens: 123 or ١٢٣ | Moaaz | Phase 04, design | Open |
+
+Answers 1 to 3 also close questions Q11 to Q13 of the Idea Brief.

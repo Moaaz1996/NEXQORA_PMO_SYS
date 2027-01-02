@@ -2,7 +2,8 @@
 
 | Version | Date | Author | Status |
 |---|---|---|---|
-| 0.1 | 2027-01-02 | business-analyst | Draft |
+| 0.1 | 2027-01-02 | business-analyst | First draft |
+| 1.0 | 2027-01-02 | business-analyst | In review |
 
 NEXQORA is a new product, so there is no old system to replace. "Impact" means what it changes for customers, and what the owner must be ready for.
 
@@ -33,14 +34,17 @@ Scale 1–5. Score = probability × impact. Values are our judgement, not measur
 | R-02 | Scope is too large for the budget and team | 4 | 4 | 16 | Stages, cut order, no new features without a change request | Moaaz |
 | R-03 | One customer sees another customer's data | 2 | 5 | 10 | NFR-007, two checks, external test | Developer, security reviewer |
 | R-04 | Saved passwords are stolen | 2 | 5 | 10 | RULE-049 to 051, own encryption key, alerts | Solution architect |
-| R-05 | Workspace Admins refuse the link, because they fear control | 3 | 4 | 12 | Clear list, never documents or minutes, can leave | Moaaz |
+| R-05 | Workspace Admins refuse the link, because they fear control and cannot leave later | 4 | 4 | 16 | The acceptance screen says it clearly. Never documents or minutes. Test in interviews | Moaaz |
 | R-06 | AI sends customer data abroad without clear agreement | 3 | 4 | 12 | Off at the start, notice, adviser | Moaaz, adviser |
 | R-07 | Moyasar cannot take repeat or foreign payments | 3 | 3 | 9 | Ask now, bank transfer, Paddle later | Moaaz |
 | R-08 | An error in VAT or e-invoicing | 2 | 4 | 8 | Adviser, ZATCA test environment | Moaaz, adviser |
-| R-09 | A PMO does not pay, and many workspaces stop together | 2 | 4 | 8 | RULE-088: early notice, own plan at any time | Platform Admin |
-| R-10 | Customer data is deleted too early or kept too long | 2 | 5 | 10 | Dates in RULE-087, three warnings, deletion record | Developer |
+| R-09 | A PMO does not pay, and many workspaces are locked together | 2 | 5 | 10 | RULE-088: warnings 7, 3 and 1 days before, export, own plan possible | Platform Admin |
+| R-10 | Customer data is deleted too early | 2 | 5 | 10 | Two warnings before deletion, a last payment check (EC-063), deletion record | Developer |
 | R-11 | The permission system is too hard for admins | 3 | 3 | 9 | Ready sets (for example "Partner manager"), "View as user" check in phase 04 design | Solution architect |
 | R-12 | PDPL rules change before launch | 3 | 3 | 9 | Check in phase 04 and before launch | Moaaz, adviser |
+| R-13 | A late bank transfer or failed card locks a paying customer, because there is no grace period | 3 | 4 | 12 | Invoice 14 days before, card tried 24 hours before, warnings (EC-061) | Platform Admin |
+| R-14 | A customer learns that NEXQORA viewed its workspace and was not told | 2 | 4 | 8 | View only, secrets hidden, own log, a general sentence in the terms, adviser checks it | Moaaz, adviser |
+| R-15 | The glass style makes text hard to read or pages slow | 3 | 3 | 9 | Limits in PRD section 7, NFR-002, NFR-011, checked in phases 04 and 08 | Solution architect |
 
 ## 3. Dependencies & assumptions
 See BRD sections 8 and 10.

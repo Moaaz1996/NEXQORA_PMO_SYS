@@ -2,7 +2,8 @@
 
 | Version | Date | Author | Approved by | Status |
 |---|---|---|---|---|
-| 0.1 | 2027-01-02 | business-analyst | | Draft, waiting for the owner to confirm the BRD rules |
+| 0.1 | 2027-01-02 | business-analyst | | First draft |
+| 1.0 | 2027-01-02 | business-analyst | | In review. Includes the owner's answers of 2027-01-02 |
 
 ## 1. Overview
 NEXQORA helps an organisation to track its products, partners, work and team in one Arabic and English workspace. It helps a PMO to follow all its linked workspaces in one page, without long meetings. Background: [Idea Brief](../01-idea/idea-brief.md). Rules and edge cases: [BRD](BRD.md).
@@ -16,14 +17,13 @@ NEXQORA helps an organisation to track its products, partners, work and team in 
 
 | Role | Description | Key permissions |
 |---|---|---|
-| Platform Admin | Owner of NEXQORA. Own login address | Everything on the platform. No customer content without the support access of RULE-111 |
+| Platform Admin | Owner of NEXQORA. Own login address | Everything on the platform. Can view a customer workspace, never change it (RULE-111) |
 | Platform sub admin | Helper | Only the given platform sections and customers |
 | PMO Admin | First user of a PMO customer | Creates, invites and links workspaces, sets limits, chooses tracking, PMO team, PMO billing. View only inside the tracked data |
 | PMO team member | Invited by the PMO Admin | View the PMO page, or Manage workspaces and limits, by permission |
 | Workspace Admin | Runs one workspace | Manage on everything in the workspace |
 | Workspace sub admin | User with Users: Manage | Helps with users, within RULE-017 |
-| Member (full user) | Employee | Own permissions per section and partner |
-| Viewer | Free user | View only |
+| Member | Employee | Own permissions per section and partner |
 | Visitor | Not logged in | Landing page and interest form |
 
 **Workspace sections for permissions (None / View / Manage):** Users, Products, Services, Our Brand, Our Credentials, Partners, Project Delivery, Operations & Reporting. Extra: Show passwords, Approve phases, Billing. The Dashboard, My tasks, Notifications, Connections and Support are for every user and show only what the user can see.
@@ -84,13 +84,13 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 
 | ID | Requirement | Priority | Related BR / RULE | Acceptance (summary) |
 |---|---|---|---|---|
-| FR-009 | Let the admin invite, edit, deactivate and remove users with name, email, mobile number, job role, type (full or viewer) and permissions | Must | BR-004, RULE-002, 018 | Used and free places are shown |
+| FR-009 | Let the admin invite, edit, deactivate and remove users with name, email, mobile number, job role and permissions | Must | BR-004, RULE-002, 018 | Used and free places are shown |
 | FR-010 | Let the admin set None, View or Manage per section, the three extra permissions, and all partners or a list of partners | Must | BR-004, RULE-012, 013, 014 | Change works within 60 seconds |
 | FR-011 | Check permission on the server for every read, change, search, export, notification and AI question | Must | BR-001, RULE-014, 020 | Changing the address or ID by hand gives "not found" |
 | FR-012 | Support sub admins with their limits | Must | BR-004, RULE-017 | Cannot give more than they have |
 | FR-013 | Let the Workspace Admin pass the role to another user, and let the PMO or Platform Admin replace a missing admin | Must | BR-004, RULE-015, 016 | Always exactly one admin. Logged |
 | FR-014 | Show what a user owns before removal, and allow it to be given to others | Must | BR-004, RULE-038 | Nothing disappears. See EC-012 |
-| FR-015 | Let assigned full users update their own tasks and actions | Must | BR-012, RULE-019 | Other tasks stay closed to them |
+| FR-015 | Let assigned users update their own tasks and actions | Must | BR-012, RULE-019 | Other tasks stay closed to them |
 
 ### F-03 Workspace settings and states
 
@@ -98,7 +98,7 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 |---|---|---|---|---|
 | FR-016 | Show the workspace ID with a copy button, to the Workspace Admin | Must | BR-005, RULE-022 | ID never changes |
 | FR-017 | Let the admin set name, logo, category, language, time zone, working days, holidays, currency and health limits | Must | BR-025, RULE-063, 071 | Saudi starting values |
-| FR-018 | Apply the workspace states Active, Read-only, Locked and Archived everywhere | Must | BR-001, RULE-034, 087 | Each state shows a clear banner with the next step |
+| FR-018 | Apply the workspace states Active, Locked and Archived everywhere | Must | BR-001, RULE-034, 087 | Each state shows a clear banner with the next step |
 | FR-019 | Show the trash, with restore for 30 days | Must | BR-007, RULE-041 | Restores the record with its content |
 
 ### F-04 PMO: workspaces, links and limits
@@ -110,7 +110,7 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 | FR-022 | Show the Workspace Admin the invitation with all details, to accept or refuse | Must | BR-005, RULE-024 | Nothing is shared before accepting |
 | FR-023 | Let a PMO set, raise and lower the user limit of each workspace, and show used and free places | Must | BR-005, RULE-031 | Below used places → refused with the number |
 | FR-024 | Let a PMO choose what to track per workspace, and ask for approval where needed | Must | BR-006, RULE-028, 030 | The workspace always sees the current list |
-| FR-025 | Let both sides end the link by the rules, and start the 30 days | Must | BR-005, RULE-032, 033 | PMO access ends at once. Data stays |
+| FR-025 | Let the PMO remove a workspace, lock it, and let its admin export or buy a plan for 30 days | Must | BR-005, RULE-032, 033 | PMO access ends at once. The workspace has no way to leave by itself |
 | FR-026 | Let the PMO Admin manage the PMO team | Must | BR-005, RULE-002, 089 | Team members take places in the plan |
 | FR-027 | Let a PMO archive and reactivate a workspace it created | Must | BR-005, RULE-034 | Place is freed and taken again |
 
@@ -204,7 +204,7 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 | ID | Requirement | Priority | Related BR / RULE | Acceptance (summary) |
 |---|---|---|---|---|
 | FR-068 | Calculate progress of sub-phases, phases, partner products and Project Delivery | Must | BR-013, RULE-059, 060 | New value within 5 seconds after a change |
-| FR-069 | Calculate days late and health, and explain the reason for the colour | Must | BR-013, RULE-062, 063 | Text and icon, not only colour |
+| FR-069 | Calculate days late and health, and show a hint on every colour with its meaning and the reason | Must | BR-013, RULE-062, 063 | Hint works with mouse, keyboard and touch. Text and icon, not only colour |
 
 ### F-15 Risks, issues, workload, budget
 
@@ -275,14 +275,14 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 |---|---|---|---|---|
 | FR-103 | Show the plans of the customer's type with monthly and yearly prices, and let them buy | Must | BR-020, RULE-084, 093, 099 | PMO sees PMO plans only |
 | FR-104 | Apply the limits and features of the plan everywhere | Must | BR-020, RULE-086, 089, 090 | A locked feature shows which plan has it |
-| FR-105 | Run the trial: start, countdown, limits, end | Must | BR-020, RULE-096, 098 | 7 days from the first login |
-| FR-106 | Take card payment, mada and Apple Pay by Moyasar, and renew automatically | Must | BR-020, RULE-093, 102 | Receipt and invoice by email |
+| FR-105 | Run the trial with the length, features and limits set by the Platform Admin: start, countdown, end | Must | BR-020, RULE-096, 098 | 7 days from the first login, then locked |
+| FR-106 | Take card payment, mada and Apple Pay by Moyasar before the plan starts, and renew automatically | Must | BR-020, RULE-093, 102 | Starts on the day of payment. Receipt and invoice by email |
 | FR-107 | Offer bank transfer: make an invoice, and let the Platform Admin mark it paid | Must | BR-020, RULE-101 | Plan starts after marking |
-| FR-108 | Buy and reduce add-ons, and change or cancel a plan | Must | BR-020, RULE-091, 092, 093 | Price is shown before confirming |
+| FR-108 | Buy and reduce add-ons, and change or cancel a plan | Must | BR-020, RULE-091, 092, 093 | Price for all the days left is shown before confirming. Add-ons end with the plan |
 | FR-109 | Show a billing page: plan, used places, workspaces and storage, next payment, invoices, and when a bigger plan is cheaper | Must | BR-020, RULE-094 | Needs the Billing permission |
 | FR-110 | Make tax invoices and credit notes and send them to ZATCA | Must | BR-021, RULE-099, 100 | Arabic and English PDF |
-| FR-111 | Handle failed payments and ended plans, for workspaces and for PMOs with their workspaces | Must | BR-020, RULE-087, 088 | Each step on the right day |
-| FR-112 | Handle paid plans of workspaces that join or leave a PMO | Must | BR-020, RULE-033, 085, 086 | No double payment after the end date |
+| FR-111 | Lock a workspace, or a PMO with its workspaces, when the plan or trial ends unpaid, and open it again after payment | Must | BR-020, RULE-087, 088 | Locked at once, data kept for 30 days |
+| FR-112 | Cancel the own plan of a workspace on the day it joins a PMO | Must | BR-020, RULE-085, 086 | No second bill, no money back |
 
 ### F-22 Platform administration
 
@@ -293,8 +293,8 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 | FR-115 | Manage platform sub admins with permissions and a list of customers | Must | BR-022, RULE-021 | – |
 | FR-116 | Manage workspace categories and phase templates per category | Must | BR-011, BR-022, RULE-053, 054 | – |
 | FR-117 | Manage plans, prices, limits, features, add-ons, discount, trial, payment types and all numbers marked "setting" | Must | BR-022, RULE-095, 097 | No code change needed |
-| FR-118 | Open a workspace for support, with reason, time limit and notice | Must | BR-001, BR-022, RULE-111 | View only. Logged for both sides |
-| FR-119 | Switch the customer type, extend a trial, and replace a Workspace Admin, with a reason | Must | BR-022, RULE-004, 016, 097 | Logged |
+| FR-118 | Let the Platform Admin open a customer's workspace, view only | Must | BR-001, BR-022, RULE-111 | Nothing can be changed. Secrets hidden. Recorded in the platform log, no message to the customer |
+| FR-119 | Switch the customer type, change a trial for one customer, and replace a Workspace Admin, with a reason | Must | BR-022, RULE-004, 016, 097 | Logged |
 
 ### F-23 to F-26
 
@@ -310,7 +310,7 @@ Priority: Must = needed for the release. Should = planned for v1, and the first 
 | FR-127 | Show Hijri dates next to Gregorian dates, if the user switches it on | Should | BR-025 | Dates are saved as Gregorian |
 | FR-128 | Record the audit log, and let admins filter and export it by plan | Must | BR-026, RULE-110 | Starter records but does not show |
 | FR-129 | Handle personal data requests: see, correct, delete | Must | BR-027, RULE-113 | Answer date is followed |
-| FR-130 | Delete all data of a closed customer on time, and keep what the law requires | Must | BR-027, RULE-087, 112, 113 | A deletion record is kept |
+| FR-130 | Delete all data of a closed customer on time, and keep what the law requires | Must | BR-027, RULE-087, 112, 113 | A deletion record is kept. Backups with the data are overwritten within 35 days |
 | FR-131 | Keep a record of breaches and their reporting time for the Platform Admin | Must | BR-027, RULE-114 | 72-hour countdown |
 
 ## 6. Non-functional requirements
@@ -335,14 +335,16 @@ All numbers are **proposed targets**. Phase 04 checks that they fit the cost, an
 | NFR-015 | Monitoring | The team gets an alert within 5 minutes of an outage, failed payments connection, or error rate over 2% |
 | NFR-016 | Audit | 100% of changes, logins, exports and secret views are in the log |
 | NFR-017 | Replaceable parts | Payment, email, AI and storage providers can be replaced without changing the business rules |
-| NFR-018 | Motion | Animations are short and have a purpose, and stop when the user's device asks for reduced motion |
+| NFR-018 | Motion | Motion is smooth (60 frames a second on a middle-range laptop), lasts 0.5 s or less, never blocks work, and stops when the user's device asks for reduced motion |
 
 ## 7. User experience
 - **Areas:** public page; platform area (own login address); PMO area; workspace area.
 - **Workspace menu:** Dashboard, My tasks, Products, Partners, Services, Project Delivery, Our Brand, Our Credentials, Operations & Reporting, Users, Connections, Support.
 - **Partner product tabs:** Overview, Phases, Delivery, Meetings, Documents, Contacts, Services, Credentials, Test users, Risks & issues, Budget.
-- **On every page:** breadcrumbs, workspace switch, search, notifications, language switch, and clear states for loading, empty, error, no permission and read-only.
-- **Look:** the owner's earlier screens are examples only. Phase 04 shows 2 or 3 directions to choose from.
+- **On every page:** breadcrumbs, workspace switch, search, notifications, language switch, and clear states for loading, empty, error, no permission and locked.
+- **Look (owner, 2027-01-02):** modern, attractive glass style (see-through, blurred surfaces with depth) with lively, smooth motion. Phase 04 shows 2 or 3 glass directions to choose from, in Arabic and English. The owner's earlier screens are examples only.
+- **Limits that keep the glass style usable:** text on glass keeps the contrast of NFR-011. Long tables, forms and Gantt charts use a more solid surface. The style must not break NFR-002 on a middle-range phone. Devices that ask for less transparency or motion get a calmer version.
+- **Health colours:** each has an icon, a word and a hint, for example "Amber: watch it. Milestone UAT is 3 days late".
 
 ## 8. Data & reporting
 **Main records:** Customer, PMO, Workspace, PMO link, User, Membership, Permission, Invitation, Product, Partner, Partner product, Contact, Service, Credential, Test user, Document, Document version, Template, Phase, Sub-phase, Baseline, Roadmap item, Milestone, Dependency, Epic, Feature, Task, Meeting, Action item, Risk, Issue, Budget line, Custom field, Automation, Notification, AI setting, Integration, Connection, Plan, Subscription, Add-on, Invoice, Payment, Support request, Interest request, Audit entry.
